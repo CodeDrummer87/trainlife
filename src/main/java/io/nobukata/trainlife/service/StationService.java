@@ -18,7 +18,7 @@ public class StationService {
     }
 
     public List<StationDto> getStationsByHasTurnoutPointIsTrue(long id) {
-        return stationRepository.findALLByRailwayRegionIdAndHasTurnoutPointIsTrueOrderByTitleAsc(id).stream()
+        return stationRepository.findALLByRailwayRegionIdAndHasTurnoutPointIsTrueAndIsActiveIsTrueOrderByTitleAsc(id).stream()
                 .map(s -> new StationDto(
                         s.getId(),
                         s.getTitle(),
@@ -31,7 +31,7 @@ public class StationService {
     }
 
     public List<StationDto> getAllStationsByRailwayId(long id) {
-        return stationRepository.findAllByRailwayIdOrderByTitleAsc(id).stream()
+        return stationRepository.findAllByRailwayIdAndIsActiveIsTrueOrderByTitleAsc(id).stream()
                 .map(s -> new StationDto(
                         s.getId(),
                         s.getTitle(),

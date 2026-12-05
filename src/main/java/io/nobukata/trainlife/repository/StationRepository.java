@@ -9,6 +9,6 @@ import java.util.List;
 @Repository
 public interface StationRepository extends JpaRepository<Station, Long> {
 
-    List<Station> findALLByRailwayRegionIdAndHasTurnoutPointIsTrueOrderByTitleAsc(Long id);
-    List<Station> findAllByRailwayIdOrderByTitleAsc(Long id);
+    List<Station> findALLByRailwayRegionIdAndHasTurnoutPointIsTrueAndIsActiveIsTrueOrderByTitleAsc(Long id);
+    List<Station> findAllByRailwayIdAndIsActiveIsTrueOrderByTitleAsc(Long id);
 }

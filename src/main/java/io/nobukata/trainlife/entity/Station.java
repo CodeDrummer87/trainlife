@@ -31,4 +31,7 @@ public class Station {
 
     @Column(name = "is_observed")
     private Boolean isObserved;
+
+    @Column(name = "is_active")
+    private Boolean isActive;
 }
