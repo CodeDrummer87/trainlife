@@ -2,6 +2,7 @@ package io.nobukata.trainlife.service;
 
 import io.nobukata.trainlife.dto.LocomotiveSeriesDto;
 import io.nobukata.trainlife.repository.LocomotiveSeriesRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,7 +17,7 @@ public class LocomotiveSeriesService {
     }
 
     public List<LocomotiveSeriesDto> getAllLocomotiveSeries() {
-        return locomotiveSeriesRepository.findAll().stream()
+        return locomotiveSeriesRepository.findAllByOrderByTitleAsc().stream()
                 .map(s -> new LocomotiveSeriesDto(
                         s.getId(),
                         s.getTitle(),
