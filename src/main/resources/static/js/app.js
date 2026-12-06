@@ -85,7 +85,7 @@ function displayMessage(paragraph, message, success) {
 }
 
 function inputDigits(event, field, numberOfDigits, func) {
-    const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight', 'Delete', 'Tab', 'Enter'];
+    const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight', 'Delete', 'Tab', 'Enter', '/'];
     if (allowedKeys.includes(event.key)) {
         if (event.key.includes('Enter') || event.key.includes('Tab')) {
             func();

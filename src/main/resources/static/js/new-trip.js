@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const locoShoes     = document.getElementById('locoShoes');
 
     locoNumber.onkeydown = function(e) {
-        inputDigits(e, locoNumber, 4, function() {
+        inputDigits(e, locoNumber, 9, function() {
             locoDepot.focus();
         });
     }
