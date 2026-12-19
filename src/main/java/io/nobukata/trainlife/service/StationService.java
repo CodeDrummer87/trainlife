@@ -2,21 +2,19 @@ package io.nobukata.trainlife.service;
 
 import io.nobukata.trainlife.dto.StationDto;
 import io.nobukata.trainlife.repository.StationRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
-@Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class StationService {
 
     private final StationRepository stationRepository;
 
-    public StationService(StationRepository stationRepository) {
-        this.stationRepository = stationRepository;
-    }
-
+    @Transactional(readOnly = true)
     public List<StationDto> getStationsByHasTurnoutPointIsTrue(long id) {
         return stationRepository.findALLByRailwayRegionIdAndHasTurnoutPointIsTrueAndIsActiveIsTrueOrderByTitleAsc(id).stream()
                 .map(s -> new StationDto(
@@ -30,6 +28,7 @@ public class StationService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public List<StationDto> getAllStationsByRailwayId(long id) {
         return stationRepository.findAllByRailwayIdAndIsActiveIsTrueOrderByTitleAsc(id).stream()
                 .map(s -> new StationDto(

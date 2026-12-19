@@ -17,6 +17,7 @@ public class Railway {
     private Long id;
     @Column(name = "full_title", nullable = false)
     private String fullTitle;
+    @Column(name = "abbreviation", nullable = false)
     private String abbreviation;
     private String code;
     @Column(name = "is_active", nullable = false)

@@ -17,4 +17,7 @@ public class RailwayRegion {
     private Railway railway;
 
     private String title;
+
+    @Column(name = "is_active", nullable = false)
+    private Boolean isActive;
 }

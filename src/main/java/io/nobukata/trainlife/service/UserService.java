@@ -8,11 +8,13 @@ import io.nobukata.trainlife.exception.user.NicknameAlreadyExistsException;
 import io.nobukata.trainlife.exception.user.PersonnelNumberExistsException;
 import io.nobukata.trainlife.repository.*;
 import io.nobukata.trainlife.security.entity.Account;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
@@ -21,17 +23,6 @@ public class UserService {
     private final ServiceTypeRepository serviceTypeRepository;
     private final LocomotiveDepotRepository locomotiveDepotRepository;
 
-    public UserService(UserRepository userRepository,
-                       PositionRepository positionRepository,
-                       TractionKindRepository tractionKindRepository,
-                       ServiceTypeRepository serviceTypeRepository,
-                       LocomotiveDepotRepository locomotiveDepotRepository) {
-        this.userRepository = userRepository;
-        this.positionRepository = positionRepository;
-        this.tractionKindRepository = tractionKindRepository;
-        this.serviceTypeRepository = serviceTypeRepository;
-        this.locomotiveDepotRepository = locomotiveDepotRepository;
-    }
 
     @Transactional  //.:: без save(): сущности в managed-состоянии, Hibernate сделает UPDATE при коммите
     public void introduce(String username, IntroduceRequest req) {

@@ -2,18 +2,17 @@ package io.nobukata.trainlife.service;
 
 import io.nobukata.trainlife.dto.RailwayDto;
 import io.nobukata.trainlife.repository.RailwayRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class RailwayService {
 
     private final RailwayRepository railwayRepository;
 
-    public RailwayService(RailwayRepository railwayRepository) {
-        this.railwayRepository = railwayRepository;
-    }
 
     public List<RailwayDto> getAllRailwaysByIsActiveTrue() {
         return railwayRepository.findAllByIsActiveTrue().stream()

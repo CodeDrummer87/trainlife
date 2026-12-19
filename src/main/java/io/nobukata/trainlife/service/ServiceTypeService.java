@@ -2,18 +2,16 @@ package io.nobukata.trainlife.service;
 
 import io.nobukata.trainlife.dto.ServiceTypeDto;
 import io.nobukata.trainlife.repository.ServiceTypeRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ServiceTypeService {
 
     private final ServiceTypeRepository serviceTypeRepository;
-
-    public ServiceTypeService(ServiceTypeRepository serviceTypeRepository) {
-        this.serviceTypeRepository = serviceTypeRepository;
-    }
 
 
     public List<ServiceTypeDto> getAllServiceTypes () {

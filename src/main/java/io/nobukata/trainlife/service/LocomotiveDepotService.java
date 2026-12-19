@@ -2,18 +2,16 @@ package io.nobukata.trainlife.service;
 
 import io.nobukata.trainlife.dto.LocomotiveDepotAbbreviateDto;
 import io.nobukata.trainlife.repository.LocomotiveDepotRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class LocomotiveDepotService {
 
     private final LocomotiveDepotRepository locomotiveDepotRepository;
-
-    public LocomotiveDepotService(LocomotiveDepotRepository locomotiveDepotRepository) {
-        this.locomotiveDepotRepository = locomotiveDepotRepository;
-    }
 
 
     public List<LocomotiveDepotAbbreviateDto> getAllDepotsByRailwayIdAndIsActiveTrue(Long railwayId) {

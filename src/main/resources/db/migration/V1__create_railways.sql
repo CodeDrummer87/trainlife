@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS railways (
     id BIGSERIAL PRIMARY KEY,
     full_title VARCHAR(50) NOT NULL,
     abbreviation VARCHAR(10) NOT NULL,
-    code VARCHAR(3) NOT NULL UNIQUE,
+    code VARCHAR(3),
     is_active BOOLEAN NOT NULL DEFAULT true
 );
 
