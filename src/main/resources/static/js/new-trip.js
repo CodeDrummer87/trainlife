@@ -261,9 +261,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (/^\d$/.test(e.key) && ditNumber.value.length === 4 && !ditNumber.value.includes('/')) {
             ditNumber.value += '/';
         }
-        inputDigits(e, ditNumber, 9, function() {
-            //trainWeight.focus();
-        });
+        inputDigits(e, ditNumber, 9);
+    }
+
+    const lerNumber = document.getElementById('lerNumber');
+    lerNumber.onkeydown = (e) => {
+        if (/^\d$/.test(e.key) && lerNumber.value.length === 4 && !lerNumber.value.includes('/')) {
+            lerNumber.value += '/';
+        }
+        inputDigits(e, lerNumber, 9);
     }
 
 //endregion
@@ -519,7 +525,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     })),
                 };
             } else if (type === 'LER') {
-                currentTrip.ler = { number: document.getElementById('lerNumber').value.trim() };
+                currentTrip.ler = { number: lerNumber.value.trim() };
             }
         }
 
@@ -742,10 +748,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentTrip.trainType = 'TRAIN';
             applyVariant();
 
-            locoType.value = '';
-            locoSeries.value = '';
+            locoType.selectedIndex = 0;
+            locoSeries.selectedIndex = 0;
             locoNumber.value = '';
-            locoDepot.value = '';
+            locoDepot.selectedIndex = 0;
             locoShoes.value = '';
 
             ['trainNumber', 'trainWeight', 'trainAxles', 'trainLength', 'trainTailCarNumber', 'trainSecuring',
@@ -755,7 +761,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             ditList.replaceChildren();
 
-            depStation.value = '';
+            depStation.selectedIndex = 0;
             depTime.value = '';
             depSignal.value = '';
 
@@ -771,7 +777,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             notes.value = '';
             currentTrip.notes = '';
 
-            arrStation.value = '';
+            arrStation.selectedIndex = 0;
             arrTime.value = '';
             arrSignal.value = '';
             currentTrip.arrival = { station: '', time: '', signal: '' };
