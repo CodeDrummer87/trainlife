@@ -15,8 +15,10 @@ document.addEventListener("DOMContentLoaded", async function() {
 
 //region .:: Events chain
     await loadRailways(railway, currentMessage);
+    let railwayId = railway.value;
+    await loadLocomotiveDepots(railwayId, currentMessage);
     railway.onchange = async function(e) {
-        const railwayId = e.target.value;
+        railwayId = e.target.value;
         if (!railwayId) return;
         await loadLocomotiveDepots(railwayId, currentMessage);
     }
@@ -189,8 +191,6 @@ async function loadRailways(select, currentMessage) {
         const railways = await result.json();
 
         select.replaceChildren();
-        const placeholder = createDefaultOption('— выберите железную дорогу—');
-        select.appendChild(placeholder);
 
         railways
             .slice()
@@ -198,6 +198,7 @@ async function loadRailways(select, currentMessage) {
                 const opt = createOption(r.id, `${r.fullTitle} (${r.abbreviation})`);
                 select.appendChild(opt);
             });
+        select.selectedIndex = 0;
     } catch (err) {
         displayMessage(currentMessage, 'Не удалось загрузить список железных дорог', false);
         select.innerHTML = '<option value="" disabled selected>Ошибка загрузки</option>';
@@ -222,9 +223,6 @@ async function loadLocomotiveDepots(railwayId, currentMessage) {
         const depots = await result.json();
 
         select.replaceChildren();
-        const placeholder = createDefaultOption('— выберите локомотивное депо —');
-        select.appendChild(placeholder);
-
         if (depots.length === 0) {
             select.appendChild(createDefaultOption('список пуст'))
             return;
@@ -235,6 +233,7 @@ async function loadLocomotiveDepots(railwayId, currentMessage) {
                 const opt = createOption(d.id, d.shortTitle);
                 select.appendChild(opt);
             });
+        select.selectedIndex = 0;
     } catch (err) {
         displayMessage(currentMessage, 'Не удалось загрузить список депо для данной дороги', false);
         select.innerHTML = '<option value="" disabled selected>Ошибка загрузки</option>';
@@ -258,15 +257,13 @@ async function loadPositions(select, currentMessage) {
         const positions = await result.json();
 
         select.replaceChildren();
-        const placeholder = createDefaultOption('— выберите должность —');
-        select.appendChild(placeholder);
-
         positions
             .slice()
             .forEach(r => {
                 const opt = createOption(r.id, r.title);
                 select.appendChild(opt);
             });
+        select.selectedIndex = 0;
     } catch (err) {
         displayMessage(currentMessage, 'Не удалось загрузить список должностей', false);
         select.innerHTML = '<option value="" disabled selected>Ошибка загрузки</option>';
@@ -290,8 +287,6 @@ async function loadServiceTypes(select, currentMessage) {
         const serviceTypes = await result.json();
 
         select.replaceChildren();
-        const placeholder = createDefaultOption('— выберите вид движения —');
-        select.appendChild(placeholder);
 
         serviceTypes
             .slice()
@@ -299,6 +294,7 @@ async function loadServiceTypes(select, currentMessage) {
                 const opt = createOption(r.id, r.title);
                 select.appendChild(opt);
             });
+        select.selectedIndex = 0;
     } catch (err) {
         displayMessage(currentMessage, 'Не удалось загрузить виды движения', false);
         select.innerHTML = '<option value="" disabled selected>Ошибка загрузки</option>';
@@ -322,15 +318,13 @@ async function loadTractionKinds(select, currentMessage) {
         const tractionKinds = await result.json();
 
         select.replaceChildren();
-        const placeholder = createDefaultOption('— выберите вид тяги —');
-        select.appendChild(placeholder);
-
         tractionKinds
             .slice()
             .forEach(r => {
                 const opt = createOption(r.id, r.title);
                 select.appendChild(opt);
             });
+        select.selectedIndex = 0;
     } catch (err) {
         displayMessage(currentMessage, 'Не удалось загрузить виды тяги', false);
         select.innerHTML = '<option value="" disabled selected>Ошибка загрузки</option>';
