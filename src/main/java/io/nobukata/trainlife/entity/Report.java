@@ -18,14 +18,14 @@ public class Report {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "attending", nullable = false)
+    @Column(nullable = false)
     private String attending;
 
-    @Column(name = "point", nullable = false)
+    @Column(nullable = false)
     private String point;
 
     @Column(name = "handover_time", nullable = false)
