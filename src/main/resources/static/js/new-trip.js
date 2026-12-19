@@ -102,9 +102,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const locoShoes     = document.getElementById('locoShoes');
 
     locoNumber.onkeydown = function(e) {
+        if (/^\d$/.test(e.key) && locoNumber.value.length === 4 && !locoNumber.value.includes('/')) {
+            locoNumber.value += '/';
+        }
         inputDigits(e, locoNumber, 9, function() {
             locoDepot.focus();
-        });
+        }, ['/'])
     }
 
     locoShoes.oninput = (e) => {
@@ -177,7 +180,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const trainSecuring = document.getElementById('trainSecuring');
 
     trainNumber.onkeydown = (e) => {
-        inputDigits(e, trainNumber, 4, function() {
+        if (/^\d$/.test(e.key) && trainNumber.value.length === 4 && !trainNumber.value.includes('/')) {
+            trainNumber.value += '/';
+        }
+        inputDigits(e, trainNumber, 9, function() {
             trainWeight.focus();
         });
     }
