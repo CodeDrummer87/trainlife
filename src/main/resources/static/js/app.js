@@ -84,11 +84,9 @@ function displayMessage(paragraph, message, success) {
     }, 3000);
 }
 
-function inputDigits(event, field, numberOfDigits, func, addAllowed) {
-    const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight', 'Delete', 'Tab', 'Enter'] + addAllowed;
+function inputDigits(event, field, numberOfDigits, func) {
+    const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight', 'Delete', 'Tab', 'Enter'];
     if (allowedKeys.includes(event.key)) {
-        if ((event.key.includes('/') && field.value.includes('/'))
-        || (event.key.includes('/') && field.value.length < 3)) event.preventDefault();
         if (event.key.includes('Enter') || event.key.includes('Tab')) {
             func();
         }

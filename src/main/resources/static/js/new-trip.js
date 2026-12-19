@@ -82,12 +82,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const locoType      = document.getElementById('locoType');
     const locoTypeArr  = sessionStorage.getItem('locomotive-types') ?
         JSON.parse(sessionStorage.getItem('locomotive-types')) : await getAllLocomotiveTypes();
-    await renderLocomotiveTypes(locoTypeArr);
+    await renderLocomotiveTypes(locoTypeArr, locoType);
 
     const locoSeries    = document.getElementById('locoSeries');
     const locoSeriesArr= sessionStorage.getItem('locomotive-series') ?
         JSON.parse(sessionStorage.getItem('locomotive-series')) : await getAllLocomotiveSeries();
-    await renderLocomotiveSeries(locoSeriesArr, 1);
+    await renderLocomotiveSeries(locoSeries, locoSeriesArr, 1);
 
     const locoNumber    = document.getElementById('locoNumber');
 
@@ -106,9 +106,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (/^\d$/.test(e.key) && locoNumber.value.length === 4 && !locoNumber.value.includes('/')) {
             locoNumber.value += '/';
         }
+        if (e.key.includes('/') && !locoNumber.value.includes('/') && locoNumber.value.length > 2) {
+            locoNumber.value += '/';
+        }
         inputDigits(e, locoNumber, 9, function() {
             locoDepot.focus();
-        }, ['/'])
+        })
     }
 
     locoShoes.oninput = (e) => {
@@ -159,7 +162,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     locoType.onchange = async () => {
         const id = locoType.value;
-        await renderLocomotiveSeries(locoSeriesArr, id);
+        await renderLocomotiveSeries(locoSeries, locoSeriesArr, id);
     }
 
     railway.onchange = async () => {
@@ -251,6 +254,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (e.key === '-' && trainSecuring.value.includes('-')) {
             e.preventDefault();
         }
+    }
+
+    const ditNumber = document.getElementById('ditNumber');
+    ditNumber.onkeydown = (e) => {
+        if (/^\d$/.test(e.key) && ditNumber.value.length === 4 && !ditNumber.value.includes('/')) {
+            ditNumber.value += '/';
+        }
+        inputDigits(e, ditNumber, 9, function() {
+            //trainWeight.focus();
+        });
     }
 
 //endregion
@@ -499,7 +512,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 };
             } else if (type === 'DIT') {
                 currentTrip.dit = {
-                    number: document.getElementById('ditNumber').value.trim(),
+                    number: ditNumber.value.trim(),
                     locomotives: Array.from(ditList.querySelectorAll('.dit-row')).map(row => ({
                         series: row.querySelector('select').value,
                         number: row.querySelector('input').value.trim(),
@@ -544,31 +557,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             checkComplete();
         });
 
-        function makeLocoRow(series = '', number = '') {
+        async function makeLocoRow(series = '', number = '') {
             const row = document.createElement('div');
             row.className = 'dynamic-row dit-row';
 
-            const sel = document.createElement('select');
-            sel.required = true;
-            sel.innerHTML = `
-            <option value="" disabled ${series ? '' : 'selected'}>— серия —</option>
-            <option value="ВЛ10"  ${series === 'ВЛ10'  ? 'selected' : ''}>ВЛ10</option>
-            <option value="2ЭС6"  ${series === '2ЭС6'  ? 'selected' : ''}>2ЭС6</option>
-            <option value="ВЛ80с" ${series === 'ВЛ80с' ? 'selected' : ''}>ВЛ80с</option>
-        `;
+            const selLocoType = document.createElement('select');
+            selLocoType.required = true;
+            await renderLocomotiveTypes(locoTypeArr, selLocoType);
 
-            const inp = document.createElement('input');
-            inp.type = 'text';
-            inp.placeholder = 'Номер';
-            inp.required = true;
-            inp.value = number;
+            const selSeries = document.createElement('select');
+            selSeries.required = true;
+            await renderLocomotiveSeries(selSeries, locoSeriesArr, 1);
+            selLocoType.onchange = async () => {
+                const id = selLocoType.value;
+                await renderLocomotiveSeries(selSeries, locoSeriesArr, id);
+            }
+
+            const inpNumber = document.createElement('input');
+            inpNumber.type = 'text';
+            inpNumber.placeholder = 'Номер';
+            inpNumber.required = true;
+            inpNumber.onkeydown = function(e) {
+                if (/^\d$/.test(e.key) && inpNumber.value.length === 4 && !inpNumber.value.includes('/')) {
+                    inpNumber.value += '/';
+                }
+                if (e.key.includes('/') && !inpNumber.value.includes('/') && inpNumber.value.length > 2) {
+                    inpNumber.value += '/';
+                }
+                inputDigits(e, inpNumber, 9);
+            }
 
             const removeButton = createRemoveButton(row, checkComplete);
 
-            row.append(sel, inp, removeButton);
+            row.append(selLocoType, selSeries, inpNumber, removeButton);
             return row;
         }
-        addLocoBtn.addEventListener('click', () => ditList.appendChild(makeLocoRow()));
+        addLocoBtn.addEventListener('click', async () => ditList.appendChild(await makeLocoRow()));
 
         function makeBrakeRow() {
             const row = document.createElement('div');
@@ -816,11 +840,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    async function renderLocomotiveTypes(data) {
-        locoType.replaceChildren();
+    async function renderLocomotiveTypes(data, targetElement) {
+        targetElement.replaceChildren();
         if (!data || data.length === 0) {
             const option = createDefaultOption('Увы!.. =(');
-            locoType.appendChild(option);
+            targetElement.appendChild(option);
             return;
         }
 
@@ -828,9 +852,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             .slice()
             .forEach(t => {
                 const opt = createOption(t.id, `${t.title}`);
-                locoType.appendChild(opt);
+                targetElement.appendChild(opt);
             });
-        locoType.selectedIndex = 0;
+        targetElement.selectedIndex = 0;
     }
 
     async function getAllLocomotiveSeries() {
@@ -853,11 +877,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    async function renderLocomotiveSeries(data, id) {
-        locoSeries.replaceChildren();
+    async function renderLocomotiveSeries(targetElement, data, id) {
+        targetElement.replaceChildren();
         if (!data || data.length === 0) {
             const option = createDefaultOption('Увы!.. =(');
-            locoSeries.appendChild(option);
+            targetElement.appendChild(option);
             return;
         }
 
@@ -866,9 +890,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             .filter(t => t.locoTypeId == id)
             .forEach(t => {
                 const opt = createOption(t.id, `${t.title}`);
-                locoSeries.appendChild(opt);
+                targetElement.appendChild(opt);
             });
-        locoSeries.selectedIndex = 0;
+        targetElement.selectedIndex = 0;
     }
 
     async function loadRailways() {
