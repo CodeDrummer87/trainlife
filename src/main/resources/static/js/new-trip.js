@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         JSON.parse(sessionStorage.getItem('railways')) : await loadRailways();
 
 //region .:: R E P O R T :::
+    
     const reportDate    = document.getElementById('reportDate');
     setCurrentDate(reportDate);
 
@@ -170,6 +171,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 //region .:: T R A I N   D A T A :::
 
+    const form4Title    = document.getElementById('form4Title');
+    const form4Hint     = document.getElementById('form4Hint');
     const trainNumber   = document.getElementById('trainNumber');
     const trainWeight   = document.getElementById('trainWeight');
     const trainAxles    = document.getElementById('trainAxles');
@@ -178,6 +181,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const cargo         = document.getElementById('cargo');
     const carBraking    = document.getElementById('carBraking');
     const trainSecuring = document.getElementById('trainSecuring');
+    const ditList       = document.getElementById('ditList');
+    const addLocoBtn    = document.getElementById('addLocoBtn');
 
     trainNumber.onkeydown = (e) => {
         if (/^\d$/.test(e.key) && trainNumber.value.length === 4 && !trainNumber.value.includes('/')) {
@@ -251,6 +256,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 //endregion
 
 //region .:: D E P A R T U R E :::
+
     const depRailway    = document.getElementById('depRailway');
     await renderRailways(railwayList, depRailway);
     depRailway.value = sessionStorage.getItem('railwayId') ? sessionStorage.getItem('railwayId') : 5;
@@ -271,22 +277,56 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 //endregion
 
+//region .:: B R A K E   T E S T :::
+
+    const form6Hint     = document.getElementById('form6Hint');
+    const brakeTestList = document.getElementById('brakeTestList');
+    const addBrakeBtn   = document.getElementById('addBrakeBtn');
+
+//endregion
+
+//region .:: P A S S E D   S T A T I O N S :::
+
+    const passList      = document.getElementById('passList');
+    const addPassBtn    = document.getElementById('addPassBtn');
+
+//endregion
+
+//region .:: S T O P S :::
+
+    const stopList      = document.getElementById('stopList');
+    const addStopBtn    = document.getElementById('addStopBtn');
+
+//endregion
+
+//region .:: N O T E S :::
+
+    const notes         = document.getElementById('notes');
+
+//endregion
+
+//region .:: A R R I V A L :::
+
+    const arrRailway    = document.getElementById('arrRailway');
+    await renderRailways(railwayList, arrRailway);
     const arrStation    = document.getElementById('arrStation');
+    arrRailway.value = sessionStorage.getItem('railwayId') ? sessionStorage.getItem('railwayId') : 5;
+    await renderStations(arrStation, await getStationsByRailway(arrRailway.value));
+    arrRailway.onchange = async () => {
+        const data = await getStationsByRailway(arrRailway.value);
+        await renderStations(arrStation, data);
+    }
+
     const arrTime       = document.getElementById('arrTime');
     const arrSignal     = document.getElementById('arrSignal');
+    arrSignal.onkeydown = (e) => {
+        inputTrafficLightLetter(e, arrSignal);
+    }
+
     const handoverTime  = document.getElementById('handoverTime');
-    const form4Title    = document.getElementById('form4Title');
-    const form4Hint     = document.getElementById('form4Hint');
-    const form6Hint     = document.getElementById('form6Hint');
-    const ditList       = document.getElementById('ditList');
-    const brakeTestList = document.getElementById('brakeTestList');
-    const passList      = document.getElementById('passList');
-    const stopList      = document.getElementById('stopList');
-    const addPassBtn    = document.getElementById('addPassBtn');
-    const addStopBtn    = document.getElementById('addStopBtn');
-    const addLocoBtn    = document.getElementById('addLocoBtn');
-    const addBrakeBtn   = document.getElementById('addBrakeBtn');
-    const notes         = document.getElementById('notes');
+
+//endregion
+
 
     renderProfile(await loadProfile());
     await mountUserReminder();
