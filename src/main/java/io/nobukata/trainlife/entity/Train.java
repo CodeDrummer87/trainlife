@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Getter
 @Setter
@@ -51,4 +54,8 @@ public class Train {
     private String notes;
     private String stops;
     private String arrival;
+
+
+    @ManyToMany(mappedBy = "trains")
+    private Set<Report> reports = new HashSet<>();
 }
