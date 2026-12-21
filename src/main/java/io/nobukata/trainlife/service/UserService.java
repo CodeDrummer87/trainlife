@@ -1,6 +1,6 @@
 package io.nobukata.trainlife.service;
 
-import io.nobukata.trainlife.dto.IntroduceRequest;
+import io.nobukata.trainlife.dto.introduce.IntroduceRequest;
 import io.nobukata.trainlife.dto.UserDto;
 import io.nobukata.trainlife.entity.User;
 import io.nobukata.trainlife.exception.user.LongPersonnelNumberExistsException;

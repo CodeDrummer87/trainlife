@@ -1,6 +1,6 @@
 package io.nobukata.trainlife.rest;
 
-import io.nobukata.trainlife.dto.IntroduceRequest;
+import io.nobukata.trainlife.dto.introduce.IntroduceRequest;
 import io.nobukata.trainlife.dto.UserDto;
 import io.nobukata.trainlife.security.entity.Account;
 import io.nobukata.trainlife.service.UserService;

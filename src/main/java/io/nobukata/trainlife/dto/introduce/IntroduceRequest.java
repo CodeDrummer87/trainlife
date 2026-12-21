@@ -1,4 +1,4 @@
-package io.nobukata.trainlife.dto;
+package io.nobukata.trainlife.dto.introduce;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -18,4 +18,9 @@ public record IntroduceRequest(
         @NotNull LocalDate dateOfBirth,
         @NotBlank(message = "Придумайте себе псевдоним")
         String nickname
-) {}
+) {
+    public static record PassStationDto(
+            Long stationId,
+            String time
+    ) {}
+}

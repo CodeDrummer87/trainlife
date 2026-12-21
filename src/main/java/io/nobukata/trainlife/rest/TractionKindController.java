@@ -1,6 +1,6 @@
 package io.nobukata.trainlife.rest;
 
-import io.nobukata.trainlife.dto.TractionKindDto;
+import io.nobukata.trainlife.dto.introduce.TractionKindDto;
 import io.nobukata.trainlife.service.TractionKindService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

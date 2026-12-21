@@ -1,4 +1,4 @@
-package io.nobukata.trainlife.dto;
+package io.nobukata.trainlife.dto.introduce;
 
 public record ServiceTypeDto(
         Long id,

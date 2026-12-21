@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     trainLength.onkeydown = (e) => {
-        inputDigits(e, trainLength , 2, () => {
+        inputDigits(e, trainLength , 3, () => {
             trainTailCarNumber.focus();
         })
     }
@@ -358,16 +358,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     function createEmptyTrip() {
         return {
             trainType: 'TRAIN',
-            loco: { type: '', series: '', number: '', depot: '', shoes: '' },
+            loco: { typeId: '', seriesId: '', number: '', depotId: '', shoes: '' },
             train: { number: '', weight: '', axles: '', length: '', tailCarNumber: '', securing: '' },
             dit: { number: '', locomotives: [] },   //.:: Dead In Tow
             ler: { number: '' },                    //.:: Light Engine Running
-            departure: { station: '', time: '', signal: '' },
+            departure: { stationId: '', time: '', signal: '' },
             brakeTests: [],
             passStations: [],
             stops: [],
             notes: '',
-            arrival: { station: '', time: '', signal: '' },
+            arrival: { stationId: '', time: '', signal: '' },
         };
     }
 
@@ -375,7 +375,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const saveBtn = document.getElementById('saveBtn');
         const addTrainBtn = document.getElementById('addTrainBtn');
 
-        const report = { date: '', time: '', point: '', handoverTime: '' };
+        const report = { date: '', time: '', pointId: '', handoverTime: '' };
         let currentTrip = createEmptyTrip();
         const trips = [];
 
@@ -457,23 +457,23 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (currentStep === 1) {
                 report.date  = reportDate.value;
                 report.time  = reportTime.value;
-                report.point = reportPoint.value;
+                report.pointId = reportPoint.value;
             } else if (currentStep === 2) {
                 currentTrip.trainType = trainTypeSel.value || 'TRAIN';
                 applyVariant();
             } else if (currentStep === 3) {
                 currentTrip.loco = {
-                    type:   locoType.value,
-                    series: locoSeries.value,
+                    typeId:   locoType.value,
+                    seriesId: locoSeries.value,
                     number: locoNumber.value.trim(),
-                    depot:  locoDepot.value,
+                    depotId:  locoDepot.value,
                     shoes:  locoShoes.value.trim(),
                 };
             } else if (currentStep === 4) {
                 syncForm4();
             } else if (currentStep === 5) {
                 currentTrip.departure = {
-                    station: depStation.value,
+                    stationId: depStation.value,
                     time: depTime.value,
                     signal: depSignal.value,
                 };
@@ -486,7 +486,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             } else if (currentStep === 7) {
                 currentTrip.passStations = Array.from(passList.querySelectorAll('.dynamic-row')).map(row => ({
-                    station: row.querySelector('select').value,
+                    stationId: row.querySelector('select').value,
                     time: row.querySelector('input').value,
                 }));
             } else if (currentStep === 8) {
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 currentTrip.notes = notes.value;
             } else if (currentStep === 10) {
                 currentTrip.arrival = {
-                    station: arrStation.value,
+                    stationId: arrStation.value,
                     time: arrTime.value,
                     signal: arrSignal.value,
                 };
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 currentTrip.dit = {
                     number: ditNumber.value.trim(),
                     locomotives: Array.from(ditList.querySelectorAll('.dit-row')).map(row => ({
-                        series: row.querySelector('select').value,
+                        seriesId: row.querySelector('select').value,
                         number: row.querySelector('input').value.trim(),
                     })),
                 };
@@ -662,11 +662,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
         function isTripComplete() {
-            if (!report.date || !report.time || !report.point) return false;
+            if (!report.date || !report.time || !report.pointId) return false;
             if (!currentTrip.trainType) return false;
 
             const l = currentTrip.loco || {};
-            if (!l.type || !l.series || !l.number || !l.depot || !l.shoes) return false;
+            if (!l.typeId || !l.seriesId || !l.number || !l.depotId || !l.shoes) return false;
 
             const t = currentTrip.trainType;
             if (t === 'TRAIN') {
@@ -676,13 +676,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const sp = currentTrip.dit || {};
                 if (!sp.number) return false;
                 const locos = sp.locomotives || [];
-                if (locos.length === 0 || locos.some(x => !x.series || !x.number)) return false;
+                if (locos.length === 0 || locos.some(x => !x.seriesId || !x.number)) return false;
             } else if (t === 'LER') {
                 if (!(currentTrip.ler && currentTrip.ler.number)) return false;
             }
 
             const d = currentTrip.departure || {};
-            if (!d.station || !d.time || !d.signal) return false;
+            if (!d.stationId || !d.time || !d.signal) return false;
 
             if (t !== 'LER') {
                 const brakes = currentTrip.brakeTests || [];
@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const a = currentTrip.arrival || {};
-            if (!a.station || !a.time || !a.signal) return false;
+            if (!a.stationId || !a.time || !a.signal) return false;
 
             return true;
         }
@@ -780,7 +780,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             arrStation.selectedIndex = 0;
             arrTime.value = '';
             arrSignal.value = '';
-            currentTrip.arrival = { station: '', time: '', signal: '' };
+            currentTrip.arrival = { stationId: '', time: '', signal: '' };
 
             checkComplete();
         }

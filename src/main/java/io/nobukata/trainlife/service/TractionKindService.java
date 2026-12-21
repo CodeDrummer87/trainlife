@@ -1,6 +1,6 @@
 package io.nobukata.trainlife.service;
 
-import io.nobukata.trainlife.dto.TractionKindDto;
+import io.nobukata.trainlife.dto.introduce.TractionKindDto;
 import io.nobukata.trainlife.repository.TractionKindRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
