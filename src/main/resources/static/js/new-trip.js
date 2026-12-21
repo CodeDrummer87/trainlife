@@ -479,7 +479,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 };
             } else if (currentStep === 6) {
                 if (currentTrip.trainType === 'LER') {
-                    currentTrip.brakeTests = ['FIRST_REMOVAL'];
+                    currentTrip.brakeTests = ['Проба тормозов на первом удалении'];
                 } else {
                     currentTrip.brakeTests = Array.from(brakeTestList.querySelectorAll('.brake-row'))
                         .map(r => r.querySelector('input').value);
@@ -739,6 +739,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // TODO: добавить эндпойнт + очистить sessionStorage
             console.log('PAYLOAD:', JSON.stringify(payload, null, 2));
+            //.:: the temporary code :::
+            const result = await fetch(URI + '/reports', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                credentials: 'include',
+                body: JSON.stringify(payload)
+            });
+            //::::::::::::::::::::::::::
             displayMessage(currentMessage, 'Сохранено (демо)', true);
         });
 

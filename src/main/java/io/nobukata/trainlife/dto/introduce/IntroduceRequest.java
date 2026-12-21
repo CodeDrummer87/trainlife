@@ -18,9 +18,4 @@ public record IntroduceRequest(
         @NotNull LocalDate dateOfBirth,
         @NotBlank(message = "Придумайте себе псевдоним")
         String nickname
-) {
-    public static record PassStationDto(
-            Long stationId,
-            String time
-    ) {}
-}
+) {}
