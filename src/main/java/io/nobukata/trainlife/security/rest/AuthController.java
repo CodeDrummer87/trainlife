@@ -56,17 +56,16 @@ public class AuthController {
             Authentication auth = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(req.username(), req.password()));
 
-            UserDetails user = (UserDetails) auth.getPrincipal();
-            String token = jwtService.generateToken(user);
+            Account account = (Account) auth.getPrincipal();
+            String token = jwtService.generateToken(account);
             ResponseCookie cookie = buildCookie(token);
 
             log.info("Успешный вход в систему пользователя: {}", req.username());
-            Account account = (Account) auth.getPrincipal();
             return ResponseEntity.ok()
                     .header(HttpHeaders.SET_COOKIE, cookie.toString())
                     .body(Map.of(
-                            "username", user.getUsername(),
-                            "role", Objects.requireNonNull(user.getAuthorities().iterator().next().getAuthority()),
+                            "userId", account.getUser().getId(),
+                            "role", Objects.requireNonNull(account.getAuthorities().iterator().next().getAuthority()),
                             "wasIntroduced", account.getWasIntroduced()));
         } catch (BadCredentialsException e) {
             log.debug("Ошибка входа в систему (неверные учётные данные): {}", req.username());

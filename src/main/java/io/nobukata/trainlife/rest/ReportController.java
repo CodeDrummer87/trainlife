@@ -1,18 +1,27 @@
 package io.nobukata.trainlife.rest;
 
 import io.nobukata.trainlife.dto.trip.CreateReportDto;
+import io.nobukata.trainlife.security.entity.Account;
+import io.nobukata.trainlife.service.TrainService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/v1/reports")
 public class ReportController {
 
-    @PostMapping
-    public ResponseEntity<Void> create(@RequestBody CreateReportDto dto) {
-        return ResponseEntity.ok().build();
+    private final TrainService trainService;
+
+    @PostMapping("/{id}")
+    public ResponseEntity<Map<String, String>> create(
+            @PathVariable Long id,
+            @RequestBody CreateReportDto dto,
+            @AuthenticationPrincipal Account account) {
+        return ResponseEntity.ok(trainService.addTrain(id, dto, account));
     }
 }

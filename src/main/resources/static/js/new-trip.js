@@ -739,15 +739,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // TODO: добавить эндпойнт + очистить sessionStorage
             console.log('PAYLOAD:', JSON.stringify(payload, null, 2));
-            //.:: the temporary code :::
-            const result = await fetch(URI + '/reports', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                credentials: 'include',
-                body: JSON.stringify(payload)
-            });
-            //::::::::::::::::::::::::::
-            displayMessage(currentMessage, 'Сохранено (демо)', true);
+            const id = localStorage.getItem('user-id');
+            await saveNewTrip(id, payload);
         });
 
         function resetForms2to10() {
@@ -1060,6 +1053,27 @@ document.addEventListener('DOMContentLoaded', async () => {
             return await result.json();
         } catch (err) {
             displayMessage(currentMessage, 'Нет соединения с сервером', false);
+        }
+    }
+
+    async function saveNewTrip(id, trip) {
+        try {
+            const response = await fetch(URI + `/reports/${id}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                credentials: 'include',
+                body: JSON.stringify(trip)
+            });
+            if (response.ok) {
+                const result = await response.json();
+                displayMessage(currentMessage, result.message, true);
+                return true;
+            }
+            const err = await response.json().catch(() => {});
+            displayMessage(currentMessage, err.error, false);
+            return false;
+        } catch (_) {
+            displayMessage(currentMessage, 'Ошибка сети', false);
         }
     }
 });

@@ -29,6 +29,7 @@ function renderProfile(data) {
     if (btn) {
         btn.addEventListener('click', async () => {
             await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+            localStorage.removeItem('user-id');
             window.location.href = '/login';
         }, { once: true });
     }

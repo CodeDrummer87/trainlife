@@ -7,6 +7,7 @@ async function login(username, password, currentMessage) {
     });
     if (res.ok) {
         const data = await res.json();
+        localStorage.setItem('user-id', data.userId);
         if (data.role === 'ROLE_ADMIN') window.location.href = '/admin';
         else {
             window.location.href = !data.wasIntroduced ? '/introduce' : '/account';
