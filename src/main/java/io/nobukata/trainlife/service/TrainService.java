@@ -35,13 +35,22 @@ public class TrainService {
 
     @Transactional
     public Map<String, String> addTrain(long userId, CreateReportDto dto, Account account) {
+        User user = findUser(userId);
+        Report report = createReport(user, dto);
+        for (TripDto trip : dto.trips()) {
+            Locomotive locomotive = resolveOrCreateLocomotive(trip);
+        }
+        return Map.of("message", "Сохранение поездки [" + report.getAttending() + ']');
+    }
 
-        //.:: Проверка пользователя
-        User user = userRepository.findById(userId)
+
+
+    private User findUser(long userId) {
+        return userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException(".:: Пользователь не существует"));
+    }
 
-
-        //.:: Формируем дату, время и пункт явки
+    private Report createReport(User user, CreateReportDto dto) {
         String date = LocalDate.parse(dto.report().date())
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         String time = dto.report().time();
@@ -53,33 +62,29 @@ public class TrainService {
         report.setAttending("явка: " + date + "г. в " + time);
         report.setPoint(point.getTitle());
         report.setHandoverTime(dto.report().handoverTime());
-        reportRepository.save(report);
+        return reportRepository.save(report);
+    }
 
-        for (TripDto trip: dto.trips()) {
-            //.:: Локомотив
-            LocomotiveSeries series = locomotiveSeriesRepository.findById(trip.loco().seriesId())
-                    .orElseThrow(() -> new LocomotiveSeriesNotFoundException(".:: Серия локомотива не существует"));
-            Locomotive locomotive;
-            if (locomotiveRepository.existsBySeriesTitleAndNumber(series.getTitle(), trip.loco().number())) {
-                locomotive = locomotiveRepository.findBySeriesTitleAndNumber(series.getTitle(), trip.loco().number())
-                        .orElseThrow(() -> new LocomotiveNotFoundException(".:: Локомотив не был сохранён ранее"));
-            } else {
-                LocomotiveType type = locomotiveTypeRepository.findById(trip.loco().typeId())
-                        .orElseThrow(() -> new LocomotiveTypeNotFoundException(".:: Тип локомотива не определён"));
-                LocomotiveDepot depot = locomotiveDepotRepository.findById(trip.loco().depotId())
-                        .orElseThrow(() -> new LocomotiveDepotNotFoundException(".:: Локомотивное депо не существует"));
+    private Locomotive resolveOrCreateLocomotive(TripDto trip) {
+        LocomotiveSeries series = locomotiveSeriesRepository.findById(trip.loco().seriesId())
+                .orElseThrow(() -> new LocomotiveSeriesNotFoundException(".:: Серия локомотива не существует"));
 
-                locomotive = new Locomotive();
-                locomotive.setType(type);
-                locomotive.setSeries(series);
-                locomotive.setNumber(trip.loco().number());
-                locomotive.setDepot(depot);
-                locomotive.setShoes(trip.loco().shoes());
+        return locomotiveRepository.findBySeriesTitleAndNumber(series.getTitle(), trip.loco().number())
+                .orElseGet(() -> createLocomotive(trip, series));
+    }
 
-                locomotiveRepository.save(locomotive);
-            }
-        }
+    private Locomotive createLocomotive(TripDto trip, LocomotiveSeries series) {
+        LocomotiveType type = locomotiveTypeRepository.findById(trip.loco().typeId())
+                .orElseThrow(() -> new LocomotiveTypeNotFoundException(".:: Тип локомотива не определён"));
+        LocomotiveDepot depot = locomotiveDepotRepository.findById(trip.loco().depotId())
+                .orElseThrow(() -> new LocomotiveDepotNotFoundException(".:: Локомотивное депо не существует"));
 
-        return Map.of("message", "Сохранение поездки от " + date + " (" + time + ')');
+        Locomotive locomotive = new Locomotive();
+        locomotive.setType(type);
+        locomotive.setSeries(series);
+        locomotive.setNumber(trip.loco().number());
+        locomotive.setDepot(depot);
+        locomotive.setShoes(trip.loco().shoes());
+        return locomotiveRepository.save(locomotive);
     }
 }
