@@ -46,14 +46,14 @@ public class TrainService {
             String departureStation = getStationById(trip.departure().stationId()).getTitle();
             String arrivalStation = getStationById(trip.arrival().stationId()).getTitle();
 
-            train.setRoute(departureStation + '-' + arrivalStation);
+            train.setRoute(departureStation + " - " + arrivalStation);
             train.setTrainType(trip.trainType());
             train.setNumber(trip.number());
             train.setDeparture(trip.departure().time() + "\n(" + trip.departure().signal() + ')');
             train.setData(extractData(trip));
             train.setBrakeTest(String.join(";", trip.brakeTests()));
             train.setPassedStations(String.join(";", trip.passStations()));
-            train.setLimits("-");
+            train.setLimits(String.join(";", trip.limits()));
             train.setNotes(trip.notes());
             train.setStops(String.join(";", trip.stops()));
             train.setArrival(trip.arrival().time() + "\n(" + trip.arrival().signal() + ')');

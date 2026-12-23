@@ -311,6 +311,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 //endregion
 
+//region .:: L I M I T S :::
+
+    const limits        = document.getElementById('limits');
+    const addLimitBtn  = document.getElementById('addLimitBtn');
+
+//endregion
+
 //region .:: S T O P S :::
 
     const stopList      = document.getElementById('stopList');
@@ -365,6 +372,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             departure: { stationId: '', time: '', signal: '' },
             brakeTests: [],
             passStations: [],
+            limits: [],
             stops: [],
             notes: '',
             arrival: { stationId: '', time: '', signal: '' },
@@ -490,11 +498,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                         `ст.${row.getElementsByTagName('select')[1].selectedOptions[0]?.textContent.trim()} - ${row.querySelector('input').value.trim()}`
                     );
             } else if (currentStep === 8) {
-                currentTrip.stops = Array.from(stopList.querySelectorAll('.dynamic-row'))
+                currentTrip.limits = Array.from(limits.querySelectorAll('.dynamic-row'))
                     .map(r => r.querySelector('input').value.trim());
             } else if (currentStep === 9) {
-                currentTrip.notes = notes.value;
+                currentTrip.stops = Array.from(stopList.querySelectorAll('.dynamic-row'))
+                    .map(r => r.querySelector('input').value.trim());
             } else if (currentStep === 10) {
+                currentTrip.notes = notes.value;
+            } else if (currentStep === 11) {
                 currentTrip.arrival = {
                     stationId: arrStation.value,
                     time: arrTime.value,
@@ -640,6 +651,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         addPassBtn.addEventListener('click', async () => passList.appendChild(await makePassRow()));
 
+        function makeLimitRow(place = '') {
+            const row = document.createElement('div');
+            row.className = 'dynamic-row';
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.placeholder = 'км.пк / станция, скорость, № пути';
+            inp.required = true;
+            inp.value = place;
+
+            const removeButton = createRemoveButton(row, checkComplete);
+
+            row.append(inp, removeButton);
+            return row;
+        }
+        addLimitBtn.addEventListener('click', () => limits.appendChild(makeLimitRow()));
+
         function makeStopRow(place = '') {
             const row = document.createElement('div');
             row.className = 'dynamic-row';
@@ -764,6 +792,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentTrip.brakeTests = [];
 
             passList.replaceChildren();
+            limits.replaceChildren();
             stopList.replaceChildren();
             currentTrip.passStations = [];
             currentTrip.stops = [];
