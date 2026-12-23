@@ -359,9 +359,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return {
             trainType: 'TRAIN',
             loco: { typeId: '', seriesId: '', number: '', depotId: '', shoes: '' },
-            train: { number: '', weight: '', axles: '', length: '', tailCarNumber: '', securing: '' },
-            dit: { number: '', locomotives: [] },   //.:: Dead In Tow
-            ler: { number: '' },                    //.:: Light Engine Running
+            number: '',
+            train: { weight: '', axles: '', length: '', tailCarNumber: '', securing: '' },
+            dit: [],   //.:: Dead In Tow
             departure: { stationId: '', time: '', signal: '' },
             brakeTests: [],
             passStations: [],
@@ -485,14 +485,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                         .map(r => r.querySelector('input').value);
                 }
             } else if (currentStep === 7) {
-                currentTrip.passStations = Array.from(passList.querySelectorAll('.dynamic-row')).map(row => ({
-                    stationId: row.querySelector('select').value,
-                    time: row.querySelector('input').value,
-                }));
+                currentTrip.passStations = Array.from(passList.querySelectorAll('.dynamic-row'))
+                    .map(row =>
+                        `ст.${row.getElementsByTagName('select')[1].selectedOptions[0]?.textContent.trim()} - ${row.querySelector('input').value.trim()}`
+                    );
             } else if (currentStep === 8) {
-                currentTrip.stops = Array.from(stopList.querySelectorAll('.dynamic-row')).map(row => ({
-                    place: row.querySelector('input').value.trim(),
-                }));
+                currentTrip.stops = Array.from(stopList.querySelectorAll('.dynamic-row'))
+                    .map(r => r.querySelector('input').value.trim());
             } else if (currentStep === 9) {
                 currentTrip.notes = notes.value;
             } else if (currentStep === 10) {
@@ -508,8 +507,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         function syncForm4() {
             const type = currentTrip.trainType;
             if (type === 'TRAIN') {
+                currentTrip.number = trainNumber.value.trim();
                 currentTrip.train = {
-                    number: trainNumber.value.trim(),
                     weight: trainWeight.value.trim(),
                     axles:  trainAxles.value.trim(),
                     length: trainLength.value.trim(),
@@ -517,15 +516,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                     securing: trainSecuring.value.trim(),
                 };
             } else if (type === 'DIT') {
-                currentTrip.dit = {
-                    number: ditNumber.value.trim(),
-                    locomotives: Array.from(ditList.querySelectorAll('.dit-row')).map(row => ({
-                        seriesId: row.querySelector('select').value,
-                        number: row.querySelector('input').value.trim(),
-                    })),
-                };
+                currentTrip.number = ditNumber.value.trim();
+                currentTrip.dit = Array.from(ditList.querySelectorAll('.dit-row'))
+                        .map(row =>
+                            `${row.getElementsByTagName('select')[1].selectedOptions[0]?.textContent.trim()}-${row.querySelector('input').value.trim()}`
+                        );
             } else if (type === 'LER') {
-                currentTrip.ler = { number: lerNumber.value.trim() };
+                currentTrip.number = lerNumber.value.trim();
             }
         }
 
@@ -606,7 +603,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const input = document.createElement('input');
             input.required = true;
-            input.placeholder = '(V км/ч) Перегон << км.пк >>';
+            input.placeholder = 'ПТ (V) Перегон << км.пк >>';
 
             const removeButton = createRemoveButton(row, checkComplete);
 
@@ -671,14 +668,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const t = currentTrip.trainType;
             if (t === 'TRAIN') {
                 const tr = currentTrip.train || {};
-                if (!tr.number || !tr.weight || !tr.axles || !tr.length || !tr.tailCarNumber || !tr.securing) return false;
+                if (!tr.weight || !tr.axles || !tr.length || !tr.tailCarNumber || !tr.securing) return false;
             } else if (t === 'DIT') {
-                const sp = currentTrip.dit || {};
-                if (!sp.number) return false;
-                const locos = sp.locomotives || [];
-                if (locos.length === 0 || locos.some(x => !x.seriesId || !x.number)) return false;
-            } else if (t === 'LER') {
-                if (!(currentTrip.ler && currentTrip.ler.number)) return false;
+                const sp = currentTrip.dit || [];
+                if (currentTrip.dit.length === 0) return false;
             }
 
             const d = currentTrip.departure || {};

@@ -6,16 +6,17 @@ public record TripDto(
         String trainType,
 
         LocoDto loco,
+        String number,
         TrainDto train,
-        DitDto dit,
-        LerDto ler,
+        List<String> dit,
 
         StationEventDto departure,
         StationEventDto arrival,
 
         List<String> brakeTests,
-        List<PassStationDto> passStations,
-        List<StopDto> stops,
+        List<String> passStations,
+        List<String> limits,
+        List<String> stops,
 
         String notes
 ) {}

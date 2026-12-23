@@ -3,10 +3,7 @@ package io.nobukata.trainlife.service;
 import io.nobukata.trainlife.dto.trip.CreateReportDto;
 import io.nobukata.trainlife.dto.trip.TripDto;
 import io.nobukata.trainlife.entity.*;
-import io.nobukata.trainlife.exception.locomotive.LocomotiveDepotNotFoundException;
-import io.nobukata.trainlife.exception.locomotive.LocomotiveNotFoundException;
-import io.nobukata.trainlife.exception.locomotive.LocomotiveSeriesNotFoundException;
-import io.nobukata.trainlife.exception.locomotive.LocomotiveTypeNotFoundException;
+import io.nobukata.trainlife.exception.locomotive.*;
 import io.nobukata.trainlife.exception.station.StationNotFoundException;
 import io.nobukata.trainlife.exception.user.UserNotFoundException;
 import io.nobukata.trainlife.repository.*;
@@ -39,6 +36,29 @@ public class TrainService {
         Report report = createReport(user, dto);
         for (TripDto trip : dto.trips()) {
             Locomotive locomotive = resolveOrCreateLocomotive(trip);
+
+            Train train = new Train();
+            train.setLocomotive(locomotive);
+            String locoData = locomotive.getSeries().getTitle() + '-' + locomotive.getNumber() + " (" +
+                    locomotive.getDepot().getShortTitle() + "), " + locomotive.getShoes() + "ТБ";
+            train.setLocoData(locoData);
+
+            String departureStation = getStationById(trip.departure().stationId()).getTitle();
+            String arrivalStation = getStationById(trip.arrival().stationId()).getTitle();
+
+            train.setRoute(departureStation + '-' + arrivalStation);
+            train.setTrainType(trip.trainType());
+            train.setNumber(trip.number());
+            train.setDeparture(trip.departure().time() + "\n(" + trip.departure().signal() + ')');
+            train.setData(extractData(trip));
+            train.setBrakeTest(String.join(";", trip.brakeTests()));
+            train.setPassedStations(String.join(";", trip.passStations()));
+            train.setLimits("-");
+            train.setNotes(trip.notes());
+            train.setStops(String.join(";", trip.stops()));
+            train.setArrival(trip.arrival().time() + "\n(" + trip.arrival().signal() + ')');
+
+            trainRepository.save(train);
         }
         return Map.of("message", "Сохранение поездки [" + report.getAttending() + ']');
     }
@@ -50,12 +70,16 @@ public class TrainService {
                 .orElseThrow(() -> new UserNotFoundException(".:: Пользователь не существует"));
     }
 
+    private Station getStationById(long id) {
+        return stationRepository.findById(id)
+                .orElseThrow(() -> new StationNotFoundException(".:: Станция не найдена"));
+    }
+
     private Report createReport(User user, CreateReportDto dto) {
         String date = LocalDate.parse(dto.report().date())
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         String time = dto.report().time();
-        Station point = stationRepository.findById(dto.report().pointId())
-                .orElseThrow(() -> new StationNotFoundException(".:: Станция не найдена"));
+        Station point = getStationById(dto.report().pointId());
 
         Report report = new Report();
         report.setUser(user);
@@ -86,5 +110,14 @@ public class TrainService {
         locomotive.setDepot(depot);
         locomotive.setShoes(trip.loco().shoes());
         return locomotiveRepository.save(locomotive);
+    }
+
+    private String extractData(TripDto t) {
+        return switch (t.trainType()) {
+            case "TRAIN" -> "Вес: " + t.train().weight() + ";Оси: " + t.train().axles() + ";УД: " + t.train().length() +
+                    ";ХВ: " + t.train().tailCarNumber() + ";Закрепление: " + t.train().securing();
+            case "DIT" -> String.join(";", t.dit());
+            default -> "следование резервом";
+        };
     }
 }

@@ -31,14 +31,8 @@ public class Train {
     @Column(nullable = false)
     private String route;
 
-    @Column(name = "is_train", nullable = false)
-    private Boolean isTrain;
-
-    @Column(name = "is_DIT", nullable = false)
-    private Boolean isDIT;
-
-    @Column(name = "is_LER", nullable = false)
-    private Boolean isLER;
+    @Column(name = "train_type", nullable = false)
+    private String trainType;
 
     private String number;
     private String departure;
