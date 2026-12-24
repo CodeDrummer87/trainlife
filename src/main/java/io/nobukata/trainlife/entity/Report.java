@@ -43,12 +43,12 @@ public class Report {
     )
     private Set<Train> trains = new HashSet<>();
 
-    public void addOrder(Train train) {
+    public void addTrain(Train train) {
         this.trains.add(train);
         train.getReports().add(this);
     }
 
-    public void removeOrder(Train train) {
+    public void removeTrain(Train train) {
         this.trains.remove(train);
         train.getReports().remove(this);
     }

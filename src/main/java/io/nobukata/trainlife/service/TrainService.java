@@ -59,6 +59,7 @@ public class TrainService {
             train.setArrival(trip.arrival().time() + "\n(" + trip.arrival().signal() + ')');
 
             trainRepository.save(train);
+            report.addTrain(train);
         }
         return Map.of("message", "Сохранение поездки [" + report.getAttending() + ']');
     }

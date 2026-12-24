@@ -757,11 +757,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 report: { ...report },
                 trips: [...trips, currentTrip],
             };
-
-            // TODO: добавить эндпойнт + очистить sessionStorage
-            console.log('PAYLOAD:', JSON.stringify(payload, null, 2));
             const id = localStorage.getItem('user-id');
-            await saveNewTrip(id, payload);
+            if (await saveNewTrip(id, payload)) {
+                setCurrentDate(reportDate);
+                reportTime.value = '';
+                reportRailway.value = sessionStorage.getItem('railwayId') ? sessionStorage.getItem('railwayId') : 5;
+                railwayRegion.selectedIndex = 0;
+                reportPoint.selectedIndex = 0;
+                resetForms2to10();
+                goTo(0);
+            }
         });
 
         function resetForms2to10() {
