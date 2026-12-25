@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    const napLocoQuestion = document.getElementById('nap-loco-question');
+    const popUpLocoQuestion = document.getElementById('pop-up-loco-question');
+
     const currentMessage= document.getElementById('currentMessage');
     const railwayList   = sessionStorage.getItem('railways') ?
         JSON.parse(sessionStorage.getItem('railways')) : await loadRailways();
@@ -743,9 +746,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             trips.push(currentTrip);
             currentTrip = createEmptyTrip();
-            resetForms2to10();
-            goTo(1);
-            displayMessage(currentMessage, `Поезд добавлен в очередь (${trips.length})`, true);
+
+            displayPopUpQuestion(true);
+            document.getElementById('pop-up-yes').onclick = () => {
+                resetForms2to10(false);
+                hidePopUpQuestion();
+            }
+            document.getElementById('pop-up-no').onclick = () => {
+                resetForms2to10(true);
+                hidePopUpQuestion();
+            }
         });
 
         saveBtn.addEventListener('click', async (e) => {
@@ -764,22 +774,24 @@ document.addEventListener('DOMContentLoaded', async () => {
                 reportRailway.value = sessionStorage.getItem('railwayId') ? sessionStorage.getItem('railwayId') : 5;
                 railwayRegion.selectedIndex = 0;
                 reportPoint.selectedIndex = 0;
-                resetForms2to10();
+                resetForms2to10(true);
                 goTo(0);
             }
         });
 
-        function resetForms2to10() {
+        function resetForms2to10(isIncludeLoco) {
 
             trainTypeSel.value = 'TRAIN';
             currentTrip.trainType = 'TRAIN';
             applyVariant();
 
-            locoType.selectedIndex = 0;
-            locoSeries.selectedIndex = 0;
-            locoNumber.value = '';
-            locoDepot.selectedIndex = 0;
-            locoShoes.value = '';
+            if (isIncludeLoco) {
+                locoType.selectedIndex = 0;
+                locoSeries.selectedIndex = 0;
+                locoNumber.value = '';
+                locoDepot.selectedIndex = 0;
+                locoShoes.value = '';
+            }
 
             ['trainNumber', 'trainWeight', 'trainAxles', 'trainLength', 'trainTailCarNumber', 'trainSecuring',
                 'ditNumber', 'lerNumber'].forEach(id => {
@@ -811,6 +823,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentTrip.arrival = { stationId: '', time: '', signal: '' };
 
             checkComplete();
+        }
+
+        function hidePopUpQuestion() {
+            displayPopUpQuestion(false);
+            goTo(1);
+            displayMessage(currentMessage, `Поезд добавлен в очередь (${trips.length})`, true);
         }
 
 
@@ -1101,6 +1119,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             return false;
         } catch (_) {
             displayMessage(currentMessage, 'Ошибка сети', false);
+        }
+    }
+
+    function displayPopUpQuestion(truth) {
+        if (truth) {
+            napLocoQuestion.style.display = 'block';
+            popUpLocoQuestion.style.display = 'flex';
+        } else {
+            napLocoQuestion.style.display = 'none';
+            popUpLocoQuestion.style.display = 'none';
         }
     }
 });

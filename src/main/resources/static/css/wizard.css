@@ -304,18 +304,18 @@ label {
     color: #0b5270;
 }
 
-.form-card[data-step="9"] .form-body {
+.form-card[data-step="10"] .form-body {
     display: flex;
     flex-direction: column;
 }
 
-.form-card[data-step="9"] .form-body > .field {
+.form-card[data-step="10"] .form-body > .field {
     flex: 1 1 auto;
     display: flex;
     min-height: 0;
 }
 
-.form-card[data-step="9"] .form-body > .field > textarea {
+.form-card[data-step="10"] .form-body > .field > textarea {
     flex: 1 1 auto;
     height: 100%;
     min-height: 100px;

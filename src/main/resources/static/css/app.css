@@ -372,3 +372,86 @@ nav button {
 .color-span {
     color: #daab0f;
 }
+
+.nap {
+    background-color: rgba(0, 0, 0, 0.6);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    overflow: auto;
+    display: none;
+}
+
+.pop-up {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 350px;
+    height: auto;
+    margin: 0;
+
+    padding: 18px 18px 16px;
+    background-color: #051d29;
+    border-radius: 8px;
+    border: 1px solid rgba(31, 116, 136, 0.7);
+    box-shadow: 0 0 5px 5px rgba(10, 86, 119, 0.7);
+    z-index: 150;
+
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+.pop-up h3 {
+    margin: 0;
+    font-weight: normal;
+    font-size: 1.05rem;
+    color: burlywood;
+}
+
+.pop-up button {
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 12px;
+    font: inherit;
+    border-radius: 4px;
+
+    color: burlywood;
+    background: rgba(18, 67, 76, 0.7);
+    border: 1px solid rgba(31, 116, 136, 0.7);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pop-up button:hover {
+    color: burlywood;
+    background: rgba(31, 116, 136, 0.7);
+    box-shadow: 0 0 5px 5px rgba(38, 164, 214, 0.7);
+}
+
+.pop-up .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.pop-up .actions > button {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.pop-up > hr {
+    width: 75%;
+}
