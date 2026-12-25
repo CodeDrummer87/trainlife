@@ -3,6 +3,7 @@ package io.nobukata.trainlife.security.config;
 import io.nobukata.trainlife.security.filter.JwtAuthenticationFilter;
 import io.nobukata.trainlife.security.service.JwtService;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
@@ -37,6 +38,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**",
                                 "/",
                                 "/login",
                                 "/register",
@@ -53,20 +55,29 @@ public class SecurityConfig {
                                 "/introduce",
                                 "/account",
                                 "/new-trip",
-                                "/html/account.html").hasAnyRole("USER", "ADMIN")
+                                "/html/account.html",
+                                "/api/v1/**"
+                        ).hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(e -> e
                         //.:: Error 401 - пользователь не представился (нет валидного JWT)
                         .authenticationEntryPoint((request, response, authException) ->{
-                            log.debug("Неаутентифицированный вход {}: {}",
-                                    request.getRequestURI(), authException.getMessage());
-                            Cookie cookie = new Cookie("jwt-token", null);
-                            cookie.setMaxAge(0);
-                            cookie.setPath("/");
-                            cookie.setHttpOnly(true);
-                            response.addCookie(cookie);
-                            response.sendRedirect("/login");
+                            String accept = request.getHeader("Accept");
+                            if (accept != null && accept.contains("text/html")) {
+                                log.debug("Неаутентифицированный вход {}: {}",
+                                        request.getRequestURI(), authException.getMessage());
+                                Cookie cookie = new Cookie("jwt-token", null);
+                                cookie.setMaxAge(0);
+                                cookie.setPath("/");
+                                cookie.setHttpOnly(true);
+                                response.addCookie(cookie);
+                                response.sendRedirect("/login");
+                            } else {
+                                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                                response.setContentType("application/json;charset=UTF-8");
+                                response.getWriter().write("{\"code\":401,\"message\":\"Unauthorized\"}");
+                            }
                         })
                         //.:: Error 403 - пользователь имеет JWT, но ему запрещён данный ресурс
                         .accessDeniedHandler((request, response, accessDeniedException) -> {

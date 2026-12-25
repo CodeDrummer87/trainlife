@@ -4,6 +4,7 @@ import io.nobukata.trainlife.dto.introduce.IntroduceRequest;
 import io.nobukata.trainlife.dto.UserDto;
 import io.nobukata.trainlife.security.entity.Account;
 import io.nobukata.trainlife.service.UserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/users")
+@Tag(name = "✰ Users", description = "Пользователи")
 public class UserController {
 
     private final UserService userService;

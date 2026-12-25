@@ -3,6 +3,7 @@ package io.nobukata.trainlife.rest;
 import io.nobukata.trainlife.dto.trip.CreateReportDto;
 import io.nobukata.trainlife.security.entity.Account;
 import io.nobukata.trainlife.service.TrainService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -13,6 +14,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/reports")
+@Tag(name = "✰ Reports", description = "Явки (поездки)")
 public class ReportController {
 
     private final TrainService trainService;

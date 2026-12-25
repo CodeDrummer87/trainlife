@@ -1,6 +1,8 @@
 package io.nobukata.trainlife.security.rest;
 
 import io.nobukata.trainlife.repository.UserRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -13,15 +15,14 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/account")
+@RequiredArgsConstructor
+@Tag(name = "✰ Accounts", description = "Профили")
 public class AccountController {
 
     private static final Logger log = LoggerFactory.getLogger(AccountController.class);
 
     private final UserRepository userRepository;
 
-    public AccountController(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
 
     @GetMapping("/profile")
     public ResponseEntity<?> profile(Authentication authentication) {

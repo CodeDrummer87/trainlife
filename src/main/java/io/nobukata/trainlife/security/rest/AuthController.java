@@ -5,7 +5,9 @@ import io.nobukata.trainlife.security.dto.RegisterRequest;
 import io.nobukata.trainlife.security.entity.Account;
 import io.nobukata.trainlife.security.service.AccountService;
 import io.nobukata.trainlife.security.service.JwtService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,6 +24,8 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/auth")
+@RequiredArgsConstructor
+@Tag(name = "✰ Authentication", description = "Аутентификация и регистрация пользователей")
 public class AuthController {
 
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
@@ -42,13 +46,6 @@ public class AuthController {
     @Value("${jwt.cookie-secure}")
     private boolean secure;
 
-    public AuthController(AuthenticationManager authenticationManager,
-                          AccountService accountService,
-                          JwtService jwtService) {
-        this.authenticationManager = authenticationManager;
-        this.accountService = accountService;
-        this.jwtService = jwtService;
-    }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest req) {
@@ -82,7 +79,7 @@ public class AuthController {
             log.info("Выход из системы: {}", authentication.getName());
         }
         ResponseCookie cookie = ResponseCookie.from(cookieName, "")
-                .httpOnly(httpOnly).secure(secure).path("/").maxAge(0).build();
+                .httpOnly(httpOnly).secure(secure).sameSite("Lax").path("/").maxAge(0).build();
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(Map.of("message", "Вы вышли из системы"));
