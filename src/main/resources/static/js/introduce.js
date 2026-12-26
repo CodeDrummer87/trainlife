@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     const birthday = document.getElementById('birthday');
     const nickname = document.getElementById('nickname');
 
-//region .:: Events chain
+//region .:: Event chain
     await loadRailways(railway, currentMessage);
     let railwayId = railway.value;
     await loadLocomotiveDepots(railwayId, currentMessage);
@@ -68,6 +68,9 @@ document.addEventListener("DOMContentLoaded", async function() {
     saveBtn.onclick = function(e) {
         e.preventDefault();
 
+        let names = fullname.value.trim().split(' ');
+        names = names.map((name) => capitalize(name));
+
         const payload = {
             depotId: document.getElementById('depot').value,
             positionId: position.value,
@@ -76,7 +79,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             numberOfColumn: column.value,
             serviceTypeId: traffic.value,
             tractionKind: traction.value,
-            fullName: fullname.value.trim(),
+            fullName: names.join(' '),
             dateOfBirth: birthday.value,
             nickname: nickname.value.trim()
         }
@@ -350,4 +353,9 @@ async function submitIntroduce(introduceData, currentMessage) {
     const err = await res.json().catch(() => ({}));
     displayMessage(currentMessage, err.error, false);
     return false;
+}
+
+function capitalize(str) {
+    if (!str) return '';
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
