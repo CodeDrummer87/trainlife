@@ -93,7 +93,7 @@ footer {
     display: grid;
     width: 90vw;
     height: 87vh;
-    background-color: rgba(5, 18, 21, 0.7);
+    /*background-color: rgba(5, 18, 21, 0.7);*/
     border-radius: 10px;
     box-shadow: 0 0 5px 5px rgba(10, 86, 119, 0.7);
     align-content: start;
@@ -103,6 +103,13 @@ footer {
     grid-template-areas:
         "H H H"
         "N A A";
+
+    background-image:
+            linear-gradient(rgba(5, 18, 21, 0.45), rgba(5, 18, 21, 0.45)),
+            url('../images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .inner-header {

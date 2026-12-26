@@ -377,7 +377,19 @@
                 <p id="currentMessage">&nbsp;</p>
             </article>
             <aside>
-                <p>Здесь будет функционал загрузки фото локомотивов</p>
+                <div id="photo_uploader">
+                    <h3>Фотографии локомотива</h3>
+                    <div class="photo-frame">
+                        <img id="loco_photo"
+                             src="../images/placeholder.png"
+                             data-original="../images/placeholder.png"
+                             data-hover="../images/placeholder_hover.png"
+                             alt=""
+                             title="Добавьте фотографии">
+                        <span class="photo-badge" id="photoBadge" hidden></span>
+                    </div>
+                    <p id="remove_image_button" disabled>&nbsp;</p>
+                </div>
             </aside>
         </div>
         <footer>

@@ -1131,4 +1131,76 @@ document.addEventListener('DOMContentLoaded', async () => {
             popUpLocoQuestion.style.display = 'none';
         }
     }
+
+    (function initLocoPhotoHover() {
+        const img = document.getElementById('loco_photo');
+        if (!img) return;
+
+        let hoverSrc = img.dataset.hover;
+        if (!hoverSrc) return;
+
+        let hoverAvailable = null;
+        let checking = false;
+
+        function checkHoverImage() {
+            return new Promise((resolve) => {
+                if (hoverAvailable !== null) return resolve(hoverAvailable);
+                if (checking) return resolve(false);
+
+                checking = true;
+                const probe = new Image();
+
+                const done = (ok) => {
+                    checking = false;
+                    hoverAvailable = ok;
+                    resolve(ok);
+                };
+
+                probe.onload = () => done(true);
+                probe.onerror = () => done(false);
+
+                setTimeout(() => {
+                    if (checking) done(false);
+                }, 3000);
+
+                probe.src = hoverSrc + (hoverSrc.includes('?') ? '&' : '?') + 't=' + Date.now();
+            });
+        }
+
+        img.addEventListener('mouseenter', async () => {
+            const original = img.dataset.original || img.getAttribute('src');
+
+            const ok = await checkHoverImage();
+            if (!ok) return;
+
+            if (!img.matches(':hover')) return;
+
+            img.src = hoverSrc;
+        });
+
+        img.addEventListener('mouseleave', () => {
+            img.src = img.dataset.original || img.getAttribute('src');
+        });
+
+        img.addEventListener('error', () => {
+            img.src = img.dataset.original || '../images/placeholder.png';
+            hoverAvailable = false;
+        });
+
+
+        window.addEventListener('online', () => { hoverAvailable = null; });
+        window.addEventListener('offline', () => { hoverAvailable = false; });
+
+        const observer = new MutationObserver(() => {
+            hoverAvailable = null;
+        });
+        observer.observe(img, { attributes: true, attributeFilter: ['src', 'data-hover'] });
+    })();
+
+    function updatePhotoBadge(count) {
+        const badge = document.getElementById('photoBadge');
+        if (!badge) return;
+        badge.hidden = count <= 1;
+        badge.textContent = count > 99 ? '99+' : String(count);
+    }
 });
