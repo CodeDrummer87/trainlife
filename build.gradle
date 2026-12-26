@@ -33,6 +33,7 @@ dependencies {
 	runtimeOnly "io.jsonwebtoken:jjwt-jackson:$jsonWebTokenVersion"
 
 	implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:$openApiStarterVersion"
+	implementation "org.apache.tika:tika-core:$apacheTikaCoreVersion"
 
 	
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'

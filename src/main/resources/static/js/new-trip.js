@@ -768,16 +768,51 @@ document.addEventListener('DOMContentLoaded', async () => {
                 trips: [...trips, currentTrip],
             };
             const id = localStorage.getItem('user-id');
-            if (await saveNewTrip(id, payload)) {
-                setCurrentDate(reportDate);
-                reportTime.value = '';
-                reportRailway.value = sessionStorage.getItem('railwayId') ? sessionStorage.getItem('railwayId') : 5;
-                railwayRegion.selectedIndex = 0;
-                reportPoint.selectedIndex = 0;
-                resetForms2to10(true);
-                goTo(0);
+            const result = await saveNewTrip(id, payload);
+            if (!result.ok) return;
+
+            if (pendingPhotos.length > 0 && result.locomotiveId) {
+                await uploadPendingPhotos(result.locomotiveId);
             }
+
+            setCurrentDate(reportDate);
+            reportTime.value = '';
+            reportRailway.value = sessionStorage.getItem('railwayId') ? sessionStorage.getItem('railwayId') : 5;
+            railwayRegion.selectedIndex = 0;
+            reportPoint.selectedIndex = 0;
+            resetForms2to10(true);
+            goTo(0);
         });
+
+        async function uploadPendingPhotos(locomotiveId) {
+            const title = `${locoSeries.selectedOptions[0]?.textContent || ''}-${locoNumber.value.trim()}`;
+            let success = 0;
+            for (const file of pendingPhotos) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('title', title);
+                try {
+                    const response = await fetch(URI + `/locomotive-photos/${locomotiveId}/photo`, {
+                        method: 'POST',
+                        credentials: 'include',
+                        body: formData
+                    });
+                    if (response.ok) {
+                        success++;
+                    } else {
+                        const err = await response.json().catch(() => {});
+                        displayMessage(currentMessage, `Ошибка загрузки фото: ${err.error || response.status}`, false);
+                    }
+                } catch (_) {
+                    displayMessage(currentMessage, 'Ошибка сети при загрузке фото', false);
+                }
+            }
+            if (success > 0) {
+                displayMessage(currentMessage, `Загружено фото: ${success}`, true);
+            }
+            pendingPhotos = [];
+            updatePhotoPreview();
+        }
 
         function resetForms2to10(isIncludeLoco) {
 
@@ -1101,6 +1136,57 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+
+//region .:: PHOTO UPLOAD :::
+    const locoPhoto = document.getElementById('loco_photo');
+    const photoBadge = document.getElementById('photoBadge');
+
+    const photoInput = document.createElement('input');
+    photoInput.type = 'file';
+    photoInput.multiple = true;
+    photoInput.accept = 'image/jpeg,image/png,image/webp';
+    photoInput.hidden = true;
+    document.body.appendChild(photoInput);
+
+    let pendingPhotos = [];
+    let previewUrl = null;
+
+    function updatePhotoBadge() {
+        if (pendingPhotos.length === 0) {
+            photoBadge.hidden = true;
+            photoBadge.textContent = '';
+        } else {
+            photoBadge.hidden = false;
+            photoBadge.textContent = pendingPhotos.length > 99 ? '99+' : String(pendingPhotos.length);
+        }
+    }
+
+    function updatePhotoPreview() {
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+        if (pendingPhotos.length > 0) {
+            previewUrl = URL.createObjectURL(pendingPhotos[0]);
+            locoPhoto.src = previewUrl;
+        } else {
+            locoPhoto.src = locoPhoto.dataset.original || '../images/placeholder.png';
+        }
+        updatePhotoBadge();
+    }
+
+    locoPhoto.addEventListener('click', () => photoInput.click());
+
+    photoInput.addEventListener('change', () => {
+        const files = Array.from(photoInput.files || []);
+        if (files.length === 0) return;
+        pendingPhotos = pendingPhotos.concat(files);
+        updatePhotoPreview();
+        photoInput.value = '';
+    });
+
+//endregion :::::::::
+
     async function saveNewTrip(id, trip) {
         try {
             const response = await fetch(URI + `/reports/${id}`, {
@@ -1112,13 +1198,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (response.ok) {
                 const result = await response.json();
                 displayMessage(currentMessage, result.message, true);
-                return true;
+                return { ok: true, locomotiveId: result.locomotiveId };
             }
             const err = await response.json().catch(() => {});
             displayMessage(currentMessage, err.error, false);
-            return false;
+            return { ok: false };
         } catch (_) {
             displayMessage(currentMessage, 'Ошибка сети', false);
+            return { ok: false };
         }
     }
 
@@ -1168,6 +1255,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         img.addEventListener('mouseenter', async () => {
+            if (pendingPhotos.length > 0) return;
             const original = img.dataset.original || img.getAttribute('src');
 
             const ok = await checkHoverImage();
@@ -1179,6 +1267,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
 
         img.addEventListener('mouseleave', () => {
+            if (pendingPhotos.length > 0) return;
             img.src = img.dataset.original || img.getAttribute('src');
         });
 
@@ -1196,11 +1285,4 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
         observer.observe(img, { attributes: true, attributeFilter: ['src', 'data-hover'] });
     })();
-
-    function updatePhotoBadge(count) {
-        const badge = document.getElementById('photoBadge');
-        if (!badge) return;
-        badge.hidden = count <= 1;
-        badge.textContent = count > 99 ? '99+' : String(count);
-    }
 });

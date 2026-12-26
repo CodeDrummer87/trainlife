@@ -1,5 +1,6 @@
 package io.nobukata.trainlife.exception;
 
+import io.nobukata.trainlife.exception.file.InvalidFileException;
 import io.nobukata.trainlife.exception.locomotive.LocomotiveDepotNotFoundException;
 import io.nobukata.trainlife.exception.locomotive.LocomotiveNotFoundException;
 import io.nobukata.trainlife.exception.locomotive.LocomotiveSeriesNotFoundException;
@@ -86,6 +87,17 @@ public class AppExceptionHandler {
 
     @ExceptionHandler(LocomotiveDepotNotFoundException.class)
     public ResponseEntity<?> handleLocomotiveDepotNotFoundException(LocomotiveDepotNotFoundException ex) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+//endregion
+
+//region .:: File Exceptions :::
+
+    @ExceptionHandler(InvalidFileException.class)
+    public ResponseEntity<?> handleInvalidFileException(InvalidFileException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));

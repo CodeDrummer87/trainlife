@@ -31,11 +31,17 @@ public class TrainService {
 
 
     @Transactional
-    public Map<String, String> addTrain(long userId, CreateReportDto dto, Account account) {
+    public Map<String, Object> addTrain(long userId, CreateReportDto dto, Account account) {
         User user = findUser(userId);
         Report report = createReport(user, dto);
+
+        Long firstLocomotiveId = null;
+
         for (TripDto trip : dto.trips()) {
             Locomotive locomotive = resolveOrCreateLocomotive(trip);
+            if (firstLocomotiveId == null) {
+                firstLocomotiveId = locomotive.getId();
+            }
 
             Train train = new Train();
             train.setLocomotive(locomotive);
@@ -61,7 +67,11 @@ public class TrainService {
             trainRepository.save(train);
             report.addTrain(train);
         }
-        return Map.of("message", "Сохранение поездки [" + report.getAttending() + ']');
+        assert firstLocomotiveId != null;
+        return Map.of(
+                "message", "Сохранение поездки [" + report.getAttending() + ']',
+                "locomotiveId", firstLocomotiveId
+        );
     }
 
 

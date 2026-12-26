@@ -20,7 +20,7 @@ public class ReportController {
     private final TrainService trainService;
 
     @PostMapping("/{id}")
-    public ResponseEntity<Map<String, String>> create(
+    public ResponseEntity<Map<String, Object>> create(
             @PathVariable Long id,
             @RequestBody CreateReportDto dto,
             @AuthenticationPrincipal Account account) {

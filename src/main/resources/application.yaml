@@ -25,6 +25,12 @@ spring:
         default_schema: public
         dialect: org.hibernate.dialect.PostgreSQLDialect # явное указание синтаксиса SQL (избыточно)
 
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 15MB
+      file-size-threshold: 2MB
+
 jwt:
   secret: EoYfn+/v4h29//n4yYMbaBtFQRQxMRzXmmSTyqaj91g=
   expiration-ms: 2700000  # 45 min
@@ -37,3 +43,7 @@ logging:
   level:
     org.springframework.security: DEBUG
     org.springframework.security.authentication.dao: TRACE
+
+app:
+  storage:
+    upload-dir: D:/trainlife/uploads
