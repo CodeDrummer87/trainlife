@@ -6,11 +6,6 @@
     --shadow: 0 10px 30px rgba(31, 39, 51, 0.08);
 }
 
-article {
-    width: 100%;
-    position: relative;
-}
-
 .progress {
     display: flex;
     gap: 8px;

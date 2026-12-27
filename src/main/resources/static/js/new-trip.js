@@ -361,10 +361,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await mountUserReminder();
     await initNewTrip();
 
-    document.getElementById('accountButton').onclick = () => {
-        window.location.href = '/account';
-    }
-
     function createEmptyTrip() {
         return {
             trainType: 'TRAIN',

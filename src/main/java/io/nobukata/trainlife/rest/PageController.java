@@ -35,6 +35,11 @@ public class PageController {
         return "forward:/html/register.html";
     }
 
+    @GetMapping("/admin")
+    public String admin() {
+        return "forward:/html/admin.html";
+    }
+
     @GetMapping("/introduce")
     public String introduce(Authentication auth) {
         if (auth.getPrincipal() instanceof Account currentAccount && currentAccount.getWasIntroduced()) {
@@ -52,15 +57,16 @@ public class PageController {
         return "forward:/html/account.html";
     }
 
-    @GetMapping("/admin")
-    public String admin() {
-        return "forward:/html/admin.html";
-    }
-
     @GetMapping("/new-trip")
     public String newTrip() {
         return "forward:/html/new-trip.html";
     }
+
+    @GetMapping("/trips")
+    public String trips() {
+        return "forward:/html/trips.html";
+    }
+
 
     private boolean isAuthenticated(Authentication auth) {
         return auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken);

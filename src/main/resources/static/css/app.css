@@ -124,6 +124,8 @@ nav {
 
 article {
     grid-area: A;
+    width: 100%;
+    position: relative;
 }
 
 span {

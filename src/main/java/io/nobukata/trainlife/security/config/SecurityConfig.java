@@ -54,8 +54,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/introduce",
                                 "/account",
-                                "/new-trip",
                                 "/html/account.html",
+                                "/new-trip",
+                                "/trips",
                                 "/api/v1/**"
                         ).hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated()

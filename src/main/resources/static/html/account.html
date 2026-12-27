@@ -7,6 +7,18 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Личный кабинет</title>
     <link rel="stylesheet" href="../css/app.css">
+    <style>
+        .inner-container {
+            grid-template-columns: 20% 60% 20%;
+            grid-template-areas:
+            "H H H"
+            "N A C";
+        }
+        aside {
+            grid-area: C;
+            padding: 2vh 3vw 0 0;
+        }
+    </style>
 </head>
 
 <body>
@@ -23,12 +35,19 @@
             <nav>
                 <button class="activated">Личный Кабинет</button>
                 <button id="newTripButton">Новая поездка</button>
-                <button>Все поездки</button>
+                <button id="tripsButton">Все поездки</button>
                 <button>Настройки</button>
             </nav>
             <article>
-
+                <p>Количество отработанных часов / норма на текущий месяц</p>
+                <p>Последняя загруженная поездка: №поезда, локомотив, маршрут, дата</p>
+                <p>Напоминания: (отдельный раздел, где можно настроить себе уведомления)</p>
+                <p>Общий счётчик поездок: n</p>
             </article>
+            <aside>
+                Блок чата
+                (да-да!)
+            </aside>
         </div>
         <footer>
             <p id="copyright"></p>
