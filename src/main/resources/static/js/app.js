@@ -118,3 +118,22 @@ function createRemoveButton(div, func) {
     rm.onclick = () => { div.remove(); func() };
     return rm;
 }
+
+function makeAbbreviation(title) {
+
+    const abbreviateStation = (station) => {
+        const firstWord = station
+            .replace(/\([^)]*\)/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .split(/[\s-]/)[0];
+
+        const key = firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase();
+        return firstWord;
+    };
+
+    return title
+        .split(' - ')
+        .map(abbreviateStation)
+        .join(' - ');
+}

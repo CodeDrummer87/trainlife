@@ -53,9 +53,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return `
         <tr data-report-id="${item.reportId}" data-train-id="${item.trainId}" class="${rowClass}">
             <td>${escapeHtml(item.trainNumber ?? '—')}</td>
-            <td>${escapeHtml(item.route ?? '—')}</td>
+            <td title="${item.route || ''}">${escapeHtml(makeAbbreviation(item.route || '') || '—')}</td>
             <td>${escapeHtml(getTrainType(item.trainType))}</td>
-            <td>${escapeHtml((item.locoSeriesNumber ?? '').split(' ')[0] || '—')}</td>
+            <td title="${item.locoSeriesNumber.match(/\(([^)]*)\)/)?.[1]}">${escapeHtml((item.locoSeriesNumber).split(' ')[0] || '—')}</td>
             <td class="nowrap">${escapeHtml(formatAttending(item.attending))}</td>
             <td class="nowrap">${escapeHtml(formatHandover(item.handOverTime))}</td>
         </tr>`;
@@ -65,8 +65,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         function getTrainType(keyWord) {
             switch (keyWord) {
                 case 'TRAIN': return 'ПОЕЗД';
-                case 'DIT': return 'СПЛОТКА';
-                default: return 'РЕЗЕРВОМ';
+                case 'DIT': return 'сплотка';
+                default: return 'резерв';
             }
         }
 
