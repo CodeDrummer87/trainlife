@@ -777,6 +777,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             railwayRegion.selectedIndex = 0;
             reportPoint.selectedIndex = 0;
             resetForms2to10(true);
+            handoverTime.value = '';
             goTo(0);
         });
 

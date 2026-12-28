@@ -43,20 +43,25 @@
             <table>
                 <colgroup>
                     <col style="width: 12%">
-                    <col style="width: 31%">
-                    <col style="width: 13%">
+                    <col style="width: 27%">
+                    <col style="width: 9%">
                     <col style="width: 20%">
-                    <col style="width: 12%">
-                    <col style="width: 12%">
+                    <col style="width: 16%">
+                    <col style="width: 16%">
                 </colgroup>
-                <tr>
-                    <th>Поезд №</th>
-                    <th>Маршрут</th>
-                    <th>Тип</th>
-                    <th>Локомотив</th>
-                    <th>Явка</th>
-                    <th>Сдача</th>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>Поезд №</th>
+                        <th>Маршрут</th>
+                        <th>Тип</th>
+                        <th>Локомотив</th>
+                        <th>Явка</th>
+                        <th>Сдача</th>
+                    </tr>
+                </thead>
+                <tbody id="tripsTableBody">
+                    <tr class="empty-row"><td colspan="6">Загрузка…</td></tr>
+                </tbody>
             </table>
 
             <div class="pagination" id="pagination">

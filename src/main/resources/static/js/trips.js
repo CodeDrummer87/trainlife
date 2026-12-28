@@ -1,0 +1,149 @@
+document.addEventListener('DOMContentLoaded', async () => {
+
+    (() => {
+        'use strict';
+
+        const PAGE_SIZE = 13;
+        const API_URL = URI + '/reports';
+
+        const tbody = document.getElementById('tripsTableBody');
+        const prevBtn = document.getElementById('prevPage');
+        const nextBtn = document.getElementById('nextPage');
+        const pageInfo = document.getElementById('pageInfo');
+
+        let currentPage = 0;
+        let totalPages = 0;
+        let requestId = 0;
+
+        const escapeHtml = (value) => {
+            if (value === null || value === undefined) return '';
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        };
+
+        //.:: Форматирование "явка: 12.03.2025г. в 08:30" -> "12.03.2025 08:30"
+        const formatAttending = (attending) => {
+            if (!attending) return '';
+            return attending
+                .replace(/^явка:\s*/i, '')
+                .replace(/\s*г\.\s*в\s*/i, ' ')
+                .trim();
+        };
+
+        const formatHandover = (time) => time ? time.trim() : '';
+
+        const renderRows = (content, page = 0) => {
+            if (!content || content.length === 0) {
+                tbody.innerHTML = `
+                <tr class="empty-row">
+                    <td colspan="6">Поездок пока нет</td>
+                </tr>`;
+                return;
+            }
+
+            const offset = page * PAGE_SIZE;
+
+            tbody.innerHTML = content.map((item, i) => {
+                const isEven = (offset + i) % 2 === 0;
+                const rowClass = isEven ? 'trip-row' : 'trip-row even-row';
+                return `
+        <tr data-report-id="${item.reportId}" data-train-id="${item.trainId}" class="${rowClass}">
+            <td>${escapeHtml(item.trainNumber ?? '—')}</td>
+            <td>${escapeHtml(item.route ?? '—')}</td>
+            <td>${escapeHtml(getTrainType(item.trainType))}</td>
+            <td>${escapeHtml((item.locoSeriesNumber ?? '').split(' ')[0] || '—')}</td>
+            <td class="nowrap">${escapeHtml(formatAttending(item.attending))}</td>
+            <td class="nowrap">${escapeHtml(formatHandover(item.handOverTime))}</td>
+        </tr>`;
+            }).join('');
+        };
+
+        function getTrainType(keyWord) {
+            switch (keyWord) {
+                case 'TRAIN': return 'ПОЕЗД';
+                case 'DIT': return 'СПЛОТКА';
+                default: return 'РЕЗЕРВОМ';
+            }
+        }
+
+        const renderPagination = (page, total) => {
+            totalPages = total;
+            currentPage = page;
+
+            pageInfo.textContent = total === 0
+                ? 'Страница 0 из 0'
+                : `Страница ${page + 1} из ${total}`;
+
+            prevBtn.disabled = page <= 0;
+            nextBtn.disabled = total === 0 || page >= total - 1;
+        };
+
+        const renderError = (message) => {
+            tbody.innerHTML = `
+            <tr class="empty-row">
+                <td colspan="6">${escapeHtml(message)}</td>
+            </tr>`;
+        };
+
+
+        const loadPage = async (page) => {
+            const myRequest = ++requestId;
+
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+
+            const params = new URLSearchParams({
+                page: String(page),
+                size: String(PAGE_SIZE),
+                sortBy: 'id'
+            });
+
+            try {
+                const response = await fetch(`${API_URL}?${params}`, {
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin'
+                });
+
+                if (myRequest !== requestId) return;
+
+                if (response.status === 401 || response.status === 403) {
+                    renderError('Требуется авторизация');
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                const content = Array.isArray(data?.content) ? data.content : [];
+                const total = Number.isInteger(data?.totalPages) ? data.totalPages : 0;
+                const number = Number.isInteger(data?.number) ? data.number : page;
+
+                renderRows(content, number);
+                renderPagination(number, total);
+            } catch (err) {
+                if (myRequest !== requestId) return;
+                console.error('Ошибка загрузки поездок:', err);
+                renderError('Не удалось загрузить данные. Попробуйте позже.');
+                renderPagination(currentPage, totalPages);
+            }
+        };
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) loadPage(currentPage - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages - 1) loadPage(currentPage + 1);
+        });
+
+        if (!tbody) return;
+        loadPage(0);
+    })();
+
+});
