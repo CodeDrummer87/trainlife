@@ -30,6 +30,11 @@
     font-display: swap;
 }
 
+:root {
+    --nav-top-pad: 2vh;
+    --muted: #12729e;
+}
+
 
 html, body {
     text-align: center;
@@ -119,13 +124,15 @@ footer {
 
 nav {
     grid-area: N;
-    padding: 2vh 0 0 3vw;
+    padding: var(--nav-top-pad) 0 0 3vw;
 }
 
 article {
     grid-area: A;
     width: 100%;
     position: relative;
+    padding-top: var(--nav-top-pad);
+    box-sizing: border-box;
 }
 
 span {

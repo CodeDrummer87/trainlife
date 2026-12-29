@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Данные поездки</title>
     <link rel="stylesheet" href="../css/app.css">
-    <link rel="stylesheet" href="../css/display-data.css">
+    <link rel="stylesheet" href="../css/trip-data.css">
     <style>
         .inner-container {
             grid-template-columns: 20% 60% 20%;
@@ -34,16 +34,40 @@
             <p id="underline_quote">За горизонт тебя ведёт Магистраль...</p>
         </div>
         <nav>
-            <button id="accountButton">Личный Кабинет</button>
-            <button id="newTripButton">Новая поездка</button>
-            <button class="activated">Все поездки</button>
-            <button>Настройки</button>
+            <button id="backToTripList">← Назад</button>
         </nav>
         <article>
-            <div id="new_trip_form">
-                <fieldset>
-                    <legend>Явка ...</legend>
-                </fieldset>
+            <div class="trip-data-block">
+                <section>Дата явки: время и пункт явки (станция)</section>
+
+                <section id="loco" class="trip-block trip-loco">
+                    <p>серия-номер локомотива (депо приписки), кол-во торм. башмаков на борту</p>
+                </section>
+                <section id="routeBlock" class="trip-block trip-route">Маршрут</section>
+
+                <div class="trip-main-row">
+                    <section id="departure" class="trip-block trip-departure">
+                        <p class="label-block"><u>отправление:</u></p>
+                    </section>
+                    <section id="train" class="trip-block trip-train">
+                        <p class="label-block">№ Поезда: <span>значение</span></p>
+                        <p class="label-block">Вес: <span>значение</span></p>
+                        <p class="label-block">Оси: <span>значение</span></p>
+                        <p class="label-block">УД: <span>значение</span></p>
+                        <p class="label-block">ХВ: <span>значение</span></p>
+                        <p class="label-block">Закрепление: <span>значение</span></p>
+                    </section>
+                    <section id="arrival" class="trip-block trip-arrival">
+                        <p class="label-block"><u>прибытие:</u></p>
+                    </section>
+                </div>
+                <section id="brakeBlock" class="trip-block trip-brakes">
+                    <p class="label-block">.:: пробы тормозов</p>
+                </section>
+                <section id="passed" class="trip-block trip-optional" hidden>проследовали:</section>
+                <section id="limits" class="trip-block trip-optional" hidden>ограничения:</section>
+                <section id="stops" class="trip-block trip-optional" hidden>стоянки:</section>
+                <section id="notes" class="trip-block trip-optional" hidden>заметки:</section>
             </div>
         </article>
         <aside>

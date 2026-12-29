@@ -1,0 +1,121 @@
+article {
+    grid-area: A;
+    width: 100%;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+}
+
+.trip-data-block {
+    width: 80%;
+    table-layout: fixed;
+    margin: 0 10px;
+    box-sizing: border-box;
+    border: none;
+    background-color: rgba(6, 45, 62, 0.6);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+}
+
+.trip-main-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.trip-main-row > .trip-block {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.trip-data-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0 10px 10px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.trip-data-scroll::-webkit-scrollbar { width: 8px; }
+.trip-data-scroll::-webkit-scrollbar-thumb {
+    background: rgba(31, 116, 136, 0.6);
+    border-radius: 4px;
+}
+.trip-data-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+.trip-loco {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.trip-route {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.trip-departure,
+.trip-arrival {
+    flex: 0 0 15%;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+}
+
+.label-block {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 6px;
+}
+
+
+.trip-train {
+    flex: 1 1 auto;
+    align-items: flex-start;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 2px;
+    border-left: 2px solid rgb(228, 177, 81);
+    border-right: 2px solid rgb(228, 177, 81);
+    padding-left: 15px;
+}
+
+.trip-train p {
+    margin: 0;
+    line-height: 1.2; /*.:: Уплотняет строки */
+}
+
+.trip-brakes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 15px;
+    margin-top: 12px;
+}
+
+.trip-optional[hidden] {
+    display: none;
+}

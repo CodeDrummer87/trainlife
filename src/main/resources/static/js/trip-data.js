@@ -10,4 +10,26 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = '/trips?';
     }
 
+    document.getElementById('backToTripList').onclick = () => {
+        window.location.href = '/trips';
+    }
+
+    //.:: Проверить :::
+
+    // function setOptionalBlock(blockId, contentId, hasData, html) {
+    //     const block = document.getElementById(blockId);
+    //     const content = document.getElementById(contentId);
+    //     if (hasData) {
+    //         content.innerHTML = html;
+    //         block.hidden = false;
+    //     } else {
+    //         block.hidden = true;
+    //         content.innerHTML = '';
+    //     }
+    // }
+
+    function toggleOptional(blockId, hasData) {
+        const el = document.getElementById(blockId);
+        if (el) el.hidden = !hasData;
+    }
 });
