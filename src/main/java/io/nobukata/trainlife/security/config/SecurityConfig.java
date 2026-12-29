@@ -57,6 +57,7 @@ public class SecurityConfig {
                                 "/html/account.html",
                                 "/new-trip",
                                 "/trips",
+                                "/trip-data",
                                 "/api/v1/**"
                         ).hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated()

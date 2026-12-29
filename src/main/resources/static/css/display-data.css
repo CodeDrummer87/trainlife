@@ -33,6 +33,10 @@ td {
     font-size: 0.95rem;
 }
 
+.td-train-type {
+    font-size: 0.80rem;
+}
+
 .trip-row {
     cursor: pointer;
 }
@@ -105,4 +109,9 @@ td {
 }
 #tripsTableBody tr:hover {
     background-color: rgba(0, 0, 0, .03);
+}
+
+td.nowrap {
+    white-space: nowrap;
+    line-height: 1;
 }

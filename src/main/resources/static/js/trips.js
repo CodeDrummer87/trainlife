@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <tr data-report-id="${item.reportId}" data-train-id="${item.trainId}" class="${rowClass}">
             <td>${escapeHtml(item.trainNumber ?? '—')}</td>
             <td title="${item.route || ''}">${escapeHtml(makeAbbreviation(item.route || '') || '—')}</td>
-            <td>${escapeHtml(getTrainType(item.trainType))}</td>
+            <td class="td-train-type">${escapeHtml(getTrainType(item.trainType))}</td>
             <td title="${item.locoSeriesNumber.match(/\(([^)]*)\)/)?.[1]}">${escapeHtml((item.locoSeriesNumber).split(' ')[0] || '—')}</td>
             <td class="nowrap">${escapeHtml(formatAttending(item.attending))}</td>
             <td class="nowrap">${escapeHtml(formatHandover(item.handOverTime))}</td>
@@ -65,8 +65,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         function getTrainType(keyWord) {
             switch (keyWord) {
                 case 'TRAIN': return 'ПОЕЗД';
-                case 'DIT': return 'сплотка';
-                default: return 'резерв';
+                case 'DIT': return 'СПЛОТКА';
+                default: return 'РЕЗЕРВ';
             }
         }
 
@@ -144,6 +144,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (!tbody) return;
         loadPage(0);
-    })();
 
+        tbody.addEventListener('dblclick', (e) => {
+            const row = e.target.closest('tr.trip-row');
+            if (!row) return;
+
+            const reportId = row.dataset.reportId;
+            const trainId = row.dataset.trainId;
+
+            const params = new URLSearchParams({ reportId, trainId });
+            window.location.href = `/trip-data?${params}`;
+        });
+    })();
 });

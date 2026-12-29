@@ -35,7 +35,9 @@ public class ReportController {
     public ResponseEntity<Page<DisplayTrainDto>> list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "13") int size,
-            @RequestParam(defaultValue = "id") String sortBy) {
-        return ResponseEntity.ok(reportService.getReportsTrains(page, size, sortBy));
+            @RequestParam(defaultValue = "id") String sortBy,
+            @AuthenticationPrincipal Account account) {
+        long userId = account.getUser().getId();
+        return ResponseEntity.ok(reportService.getReportsTrains(userId, page, size, sortBy));
     }
 }

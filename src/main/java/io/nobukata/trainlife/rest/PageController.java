@@ -67,6 +67,11 @@ public class PageController {
         return "forward:/html/trips.html";
     }
 
+    @GetMapping("/trip-data")
+    public String trip() {
+        return "forward:/html/trip-data.html";
+    }
+
 
     private boolean isAuthenticated(Authentication auth) {
         return auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken);

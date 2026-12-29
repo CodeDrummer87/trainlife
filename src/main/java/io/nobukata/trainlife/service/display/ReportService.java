@@ -24,10 +24,10 @@ public class ReportService {
 
 
     @Transactional(readOnly = true)
-    public Page<DisplayTrainDto> getReportsTrains(int page, int size, String sortBy) {
+    public Page<DisplayTrainDto> getReportsTrains(long id, int page, int size, String sortBy) {
         String sortField = ALLOWED_SORTS.contains(sortBy) ? sortBy : "id";
         int safeSize = Math.min(Math.max(size, 1), 20);
         Pageable pageable = PageRequest.of(page, safeSize, Sort.by(sortField).descending());
-        return reportRepository.findReportTrains(pageable);
+        return reportRepository.findReportTrainsByUserId(id, pageable);
     }
 }
