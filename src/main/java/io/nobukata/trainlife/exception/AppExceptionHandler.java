@@ -5,6 +5,7 @@ import io.nobukata.trainlife.exception.locomotive.LocomotiveDepotNotFoundExcepti
 import io.nobukata.trainlife.exception.locomotive.LocomotiveNotFoundException;
 import io.nobukata.trainlife.exception.locomotive.LocomotiveSeriesNotFoundException;
 import io.nobukata.trainlife.exception.locomotive.LocomotiveTypeNotFoundException;
+import io.nobukata.trainlife.exception.report.ReportTrainNotFoundException;
 import io.nobukata.trainlife.exception.station.StationNotFoundException;
 import io.nobukata.trainlife.exception.user.LongPersonnelNumberExistsException;
 import io.nobukata.trainlife.exception.user.NicknameAlreadyExistsException;
@@ -72,21 +73,21 @@ public class AppExceptionHandler {
     }
 
     @ExceptionHandler(LocomotiveSeriesNotFoundException.class)
-    public ResponseEntity<?> handleLocomotiveSeriesNotFoundException(LocomotiveSeriesNotFoundException ex) {
+    public ResponseEntity<?> handleLocomotiveSeriesNotFound(LocomotiveSeriesNotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));
     }
 
     @ExceptionHandler(LocomotiveTypeNotFoundException.class)
-    public ResponseEntity<?> handleLocomotiveTypeNotFoundException(LocomotiveTypeNotFoundException ex) {
+    public ResponseEntity<?> handleLocomotiveTypeNotFound(LocomotiveTypeNotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));
     }
 
     @ExceptionHandler(LocomotiveDepotNotFoundException.class)
-    public ResponseEntity<?> handleLocomotiveDepotNotFoundException(LocomotiveDepotNotFoundException ex) {
+    public ResponseEntity<?> handleLocomotiveDepotNotFound(LocomotiveDepotNotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));
@@ -98,6 +99,17 @@ public class AppExceptionHandler {
 
     @ExceptionHandler(InvalidFileException.class)
     public ResponseEntity<?> handleInvalidFileException(InvalidFileException ex) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+//endregion
+
+//region .:: Report Exception :::
+
+    @ExceptionHandler(ReportTrainNotFoundException.class)
+    public ResponseEntity<?> handleReportTrainNotFound(ReportTrainNotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));

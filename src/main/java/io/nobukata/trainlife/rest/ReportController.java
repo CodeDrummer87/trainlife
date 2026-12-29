@@ -1,5 +1,6 @@
 package io.nobukata.trainlife.rest;
 
+import io.nobukata.trainlife.dto.display.DisplayReportTrainDto;
 import io.nobukata.trainlife.dto.display.DisplayTrainDto;
 import io.nobukata.trainlife.dto.trip.CreateReportDto;
 import io.nobukata.trainlife.security.entity.Account;
@@ -39,5 +40,14 @@ public class ReportController {
             @AuthenticationPrincipal Account account) {
         long userId = account.getUser().getId();
         return ResponseEntity.ok(reportService.getReportsTrains(userId, page, size, sortBy));
+    }
+
+    @GetMapping("/selected")
+    public ResponseEntity<DisplayReportTrainDto> fullData(
+            @RequestParam Long reportId,
+            @RequestParam Long trainId,
+            @AuthenticationPrincipal Account account) {
+            long userId = account.getUser().getId();
+            return ResponseEntity.ok(reportService.getTrainFullData(userId, reportId, trainId));
     }
 }

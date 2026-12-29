@@ -38,37 +38,45 @@
         </nav>
         <article>
             <div class="trip-data-block">
-                <section>Дата явки: время и пункт явки (станция)</section>
-
-                <section id="loco" class="trip-block trip-loco">
-                    <p>серия-номер локомотива (депо приписки), кол-во торм. башмаков на борту</p>
-                </section>
-                <section id="routeBlock" class="trip-block trip-route">Маршрут</section>
+                <p><span id="attending">явка</span> ☰ <span id="loco">локомотив</span></p>
+                <p id="route">Маршрут</p>
 
                 <div class="trip-main-row">
                     <section id="departure" class="trip-block trip-departure">
                         <p class="label-block"><u>отправление:</u></p>
                     </section>
                     <section id="train" class="trip-block trip-train">
-                        <p class="label-block">№ Поезда: <span>значение</span></p>
-                        <p class="label-block">Вес: <span>значение</span></p>
-                        <p class="label-block">Оси: <span>значение</span></p>
-                        <p class="label-block">УД: <span>значение</span></p>
-                        <p class="label-block">ХВ: <span>значение</span></p>
+                        <p class="label-block">№ Поезда: <span id="number">значение</span></p>
+                        <p class="label-block">Вес: <span id="weight">значение</span></p>
+                        <p class="label-block">Оси: <span id="axles">значение</span></p>
+                        <p class="label-block">УД: <span id="length">значение</span></p>
+                        <p class="label-block">ХВ: <span id="tailCarNumber">значение</span></p>
                         <p class="label-block">Закрепление: <span>значение</span></p>
                     </section>
                     <section id="arrival" class="trip-block trip-arrival">
                         <p class="label-block"><u>прибытие:</u></p>
                     </section>
                 </div>
-                <section id="brakeBlock" class="trip-block trip-brakes">
-                    <p class="label-block">.:: пробы тормозов</p>
+                <div class="brake-row">
+                    <section id="brakeTest" class="trip-block trip-section">
+                        <p class="label-block">.:: пробы тормозов :::</p>
+                    </section>
+                    <p class="red-label handover-fixed">Сдача: <span id="handoverTime"></span></p>
+                </div>
+                <section id="passed" class="trip-block trip-optional" hidden>
+                    <p class="label-block">.:: проследовали :::</p>
                 </section>
-                <section id="passed" class="trip-block trip-optional" hidden>проследовали:</section>
-                <section id="limits" class="trip-block trip-optional" hidden>ограничения:</section>
-                <section id="stops" class="trip-block trip-optional" hidden>стоянки:</section>
-                <section id="notes" class="trip-block trip-optional" hidden>заметки:</section>
+                <section id="limits" class="trip-block trip-optional" hidden>
+                    <p class="label-block">.:: ограничения :::</p>
+                </section>
+                <section id="stops" class="trip-block trip-optional" hidden>
+                    <p class="label-block">.:: стоянки :::</p>
+                </section>
+                <section id="notes" class="trip-block trip-optional" hidden>
+                    <p class="label-block">.:: заметки :::</p>
+                </section>
             </div>
+            <p id="currentMessage">&nbsp;</p>
         </article>
         <aside>
             Блок чата
@@ -77,7 +85,6 @@
     </div>
     <footer>
         <p id="copyright"></p>
-        <p id="currentMessage">&nbsp;</p>
         <p>Андрей Бодров &#9733 code.drummer87@gmail.com</p>
     </footer>
 </div>

@@ -49,6 +49,10 @@ td {
     color: #48d635;
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .pagination {

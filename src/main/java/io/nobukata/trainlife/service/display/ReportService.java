@@ -1,6 +1,8 @@
 package io.nobukata.trainlife.service.display;
 
+import io.nobukata.trainlife.dto.display.DisplayReportTrainDto;
 import io.nobukata.trainlife.dto.display.DisplayTrainDto;
+import io.nobukata.trainlife.exception.report.ReportTrainNotFoundException;
 import io.nobukata.trainlife.repository.ReportRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -29,5 +31,11 @@ public class ReportService {
         int safeSize = Math.min(Math.max(size, 1), 20);
         Pageable pageable = PageRequest.of(page, safeSize, Sort.by(sortField).descending());
         return reportRepository.findReportTrainsByUserId(id, pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public DisplayReportTrainDto getTrainFullData(long userId, long reportId, long trainId) {
+        return reportRepository.getTrainFullData(userId, reportId, trainId)
+                .orElseThrow(() -> new ReportTrainNotFoundException(".:: Невозможно загрузить данные поездки."));
     }
 }

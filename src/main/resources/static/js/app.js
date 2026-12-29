@@ -122,13 +122,14 @@ function createRemoveButton(div, func) {
 function makeAbbreviation(title) {
 
     const abbreviateStation = (station) => {
-        const firstWord = station
+        let firstWord = station
             .replace(/\([^)]*\)/g, '')
             .replace(/\s+/g, ' ')
             .trim()
             .split(/[\s-]/)[0];
 
         const key = firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase();
+        firstWord = firstWord.includes('Санкт') ? "Петербург" : firstWord;
         return firstWord;
     };
 
@@ -136,4 +137,10 @@ function makeAbbreviation(title) {
         .split(' - ')
         .map(abbreviateStation)
         .join(' - ');
+}
+
+function createParagraph(text) {
+    const p = document.createElement('p');
+    p.textContent = text;
+    return p;
 }

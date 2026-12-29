@@ -1,18 +1,40 @@
 article {
-    grid-area: A;
-    width: 100%;
-    position: relative;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+article::-webkit-scrollbar { width: 8px; }
+article::-webkit-scrollbar-thumb {
+    background: rgba(31, 116, 136, 0.6);
+    border-radius: 4px;
+    border-top: 24px solid transparent;
+    border-bottom: 24px solid transparent;
+}
+article::-webkit-scrollbar-track { background: transparent; }
+
+article span {
+    cursor: default;
+    color: #6dc648;
+    letter-spacing: 0.087em;
+}
+
+article span:hover {
+    color: #6dc648;
+    box-shadow: none;
+    border-radius: 0;
 }
 
 .trip-data-block {
-    width: 80%;
+    width: 87%;
     table-layout: fixed;
-    margin: 0 10px;
+    margin: 0 5px;
+    padding-bottom: 5px;
     box-sizing: border-box;
     border: none;
     background-color: rgba(6, 45, 62, 0.6);
@@ -46,15 +68,6 @@ article {
     overflow-y: auto;
     overflow-x: hidden;
 }
-.trip-data-scroll::-webkit-scrollbar { width: 8px; }
-.trip-data-scroll::-webkit-scrollbar-thumb {
-    background: rgba(31, 116, 136, 0.6);
-    border-radius: 4px;
-}
-.trip-data-scroll::-webkit-scrollbar-track {
-    background: transparent;
-}
-
 
 .trip-loco {
     display: flex;
@@ -76,10 +89,14 @@ article {
 
 .trip-departure,
 .trip-arrival {
-    flex: 0 0 15%;
+    flex: 0 0 20%;
     justify-content: flex-start;
     align-items: center;
     text-align: center;
+}
+
+.red-label {
+    color: palevioletred;
 }
 
 .label-block {
@@ -87,7 +104,7 @@ article {
     font-weight: 600;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.055em;
     margin: 0 0 6px;
 }
 
@@ -105,17 +122,86 @@ article {
 
 .trip-train p {
     margin: 0;
-    line-height: 1.2; /*.:: Уплотняет строки */
+    line-height: 1.2;
 }
 
-.trip-brakes {
+.trip-section {
     width: 100%;
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
+    text-align: left;
     padding-left: 15px;
     margin-top: 12px;
 }
 
+.par-block {
+    padding: 0;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6caeae;
+    letter-spacing: 0.07em;
+}
+
+#notes > .par-block {
+    letter-spacing: 0.03em;
+}
+
+.pre-text {
+    white-space: pre-line;
+}
+
 .trip-optional[hidden] {
     display: none;
+}
+
+#attending,
+#loco {
+    color: #6caeae;
+    font-size: 0.87rem;
+}
+
+#route,
+#arrival,
+#departure {
+    font-size: 1.07rem;
+    color: goldenrod;
+}
+
+.brake-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 15px;
+}
+
+.brake-row > #brakeTest {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: 0;
+    margin-top: 12px;
+}
+
+.handover-fixed {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    position: sticky;
+    top: 0;
+    margin: 12px 10px 0 0;
+    padding: 4px 8px;
+    white-space: nowrap;
+    text-align: right;
+    background-color: rgba(6, 45, 62, 0.85);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    border-radius: 4px;
+    z-index: 5;
 }
