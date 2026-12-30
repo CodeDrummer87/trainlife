@@ -45,13 +45,44 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const trainData = data.data.split(';');
-        trainData.unshift(data.number);
-        const train = document.getElementById('train');
-        train.querySelectorAll('span').forEach((span, index) => {
+//region .:: TRAIN :::
+        if (data.trainType === 'TRAIN') {
+            const train = document.getElementById('train');
+            train.classList.replace('trip-optional', 'trip-train');
 
-            const result = trainData[index].split(' ');
-            span.textContent = result.length > 1 ? result[1] : result[0];
-        });
+            trainData.unshift(data.number);
+            train.querySelectorAll('span').forEach((span, index) => {
+
+                const result = trainData[index].split(' ');
+                span.textContent = result.length > 1 ? result[1] : result[0];
+            });
+        }
+//endregion
+
+//region .:: DIT :::
+        if (data.trainType === 'DIT') {
+            const dit = document.getElementById('dit');
+            dit.classList.replace('trip-optional', 'trip-train');
+
+            document.querySelector('#dit > p > span').textContent = data.number;
+            trainData.forEach((string, i) => {
+                const p = createParagraph((i + 1) + ') ');
+                p.classList.add('label-block');
+                const s = createSpan(string);
+                p.appendChild(s);
+                dit.appendChild(p);
+            });
+        }
+//endregion
+
+//region .:: LER :::
+        if (data.trainType === 'LER') {
+            const ler = document.getElementById('ler');
+            ler.classList.replace('trip-optional', 'trip-train');
+
+            document.querySelector('#ler > p > span').textContent = data.number;
+        }
+//endregion
 
         const arrival = document.getElementById('arrival');
         {

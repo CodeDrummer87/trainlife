@@ -45,13 +45,21 @@
                     <section id="departure" class="trip-block trip-departure">
                         <p class="label-block"><u>отправление:</u></p>
                     </section>
-                    <section id="train" class="trip-block trip-train">
-                        <p class="label-block">№ Поезда: <span id="number">значение</span></p>
-                        <p class="label-block">Вес: <span id="weight">значение</span></p>
-                        <p class="label-block">Оси: <span id="axles">значение</span></p>
-                        <p class="label-block">УД: <span id="length">значение</span></p>
-                        <p class="label-block">ХВ: <span id="tailCarNumber">значение</span></p>
+                    <section id="train" class="trip-block trip-optional" hidden>
+                        <p class="label-block">№ Поезда: <span>значение</span></p>
+                        <p class="label-block">Вес: <span>значение</span></p>
+                        <p class="label-block">Оси: <span>значение</span></p>
+                        <p class="label-block">УД: <span>значение</span></p>
+                        <p class="label-block">ХВ: <span>значение</span></p>
                         <p class="label-block">Закрепление: <span>значение</span></p>
+                    </section>
+                    <section id="dit" class="trip-block trip-optional" hidden>
+                        <p class="label-block">№ Поезда: <span>значение</span></p>
+                        <p class="label-block">состав сплотки:</p>
+                    </section>
+                    <section id="ler" class="trip-block trip-optional" hidden>
+                        <p class="label-block">№ Поезда: <span>значение</span></p>
+                        <p class="label-block">следование резервом</p>
                     </section>
                     <section id="arrival" class="trip-block trip-arrival">
                         <p class="label-block"><u>прибытие:</u></p>
@@ -59,7 +67,7 @@
                 </div>
                 <div class="brake-row">
                     <section id="brakeTest" class="trip-block trip-section">
-                        <p class="label-block">.:: пробы тормозов :::</p>
+                        <p class="label-block">.:: проба тормозов :::</p>
                     </section>
                     <p class="red-label handover-fixed">Сдача: <span id="handoverTime"></span></p>
                 </div>

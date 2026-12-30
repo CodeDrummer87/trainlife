@@ -144,3 +144,9 @@ function createParagraph(text) {
     p.textContent = text;
     return p;
 }
+
+function createSpan(text) {
+    const s = document.createElement('span');
+    s.textContent = text;
+    return s;
+}
