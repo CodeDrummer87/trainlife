@@ -1,8 +1,24 @@
 document.addEventListener('DOMContentLoaded', async () => {
 
+    const deleteTripBtn = document.getElementById('deleteTripBtn');
     const currentMessage = document.getElementById('currentMessage');
+    const nap = document.getElementById('nap-confirm-delete');
+    const popUp = document.getElementById('pop-up-confirm-delete');
+
+
     document.getElementById('backToTripList').onclick = () => {
         window.location.href = '/trips';
+    }
+
+    deleteTripBtn.onclick = () => {
+        displayPopUpConfirm(true);
+    }
+
+    const confirmYes = document.getElementById('pop-up-yes');
+    const confirmNo = document.getElementById('pop-up-no');
+
+    confirmNo.onclick = () => {
+        displayPopUpConfirm(false);
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -141,6 +157,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 p.classList.add('par-block');
                 notes.appendChild(p);
             });
+        }
+    }
+
+    function displayPopUpConfirm(truth) {
+        if (truth) {
+            nap.style.display = 'block';
+            popUp.style.display = 'flex';
+        } else {
+            nap.style.display = 'none';
+            popUp.style.display = 'none';
         }
     }
 });
