@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS trains (
     id BIGSERIAL PRIMARY KEY,
+    report_id BIGINT NOT NULL,
     locomotive_id BIGINT NOT NULL,
     loco_data VARCHAR(80) NOT NULL,
     route VARCHAR(100) NOT NULL,
@@ -14,5 +15,6 @@ CREATE TABLE IF NOT EXISTS trains (
     stops TEXT,
     arrival VARCHAR(16),
 
+    FOREIGN KEY (report_id) REFERENCES reports(id) ON DELETE CASCADE,
     FOREIGN KEY (locomotive_id) REFERENCES locomotives(id) ON DELETE SET NULL
 );

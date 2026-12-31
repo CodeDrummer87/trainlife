@@ -763,8 +763,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 report: { ...report },
                 trips: [...trips, currentTrip],
             };
-            const id = localStorage.getItem('user-id');
-            const result = await saveNewTrip(id, payload);
+            const userId = localStorage.getItem('user-id');
+            const result = await saveNewTrip(userId, payload);
             if (!result.ok) return;
 
             if (pendingPhotos.length > 0 && result.locomotiveId) {

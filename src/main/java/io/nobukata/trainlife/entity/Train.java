@@ -6,9 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.HashSet;
-import java.util.Set;
-
 @Entity
 @Getter
 @Setter
@@ -20,6 +17,10 @@ public class Train {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "report_id", nullable = false)
+    private Report report;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "locomotive_id", nullable = false)
@@ -48,8 +49,4 @@ public class Train {
     private String notes;
     private String stops;
     private String arrival;
-
-
-    @ManyToMany(mappedBy = "trains")
-    private Set<Report> reports = new HashSet<>();
 }

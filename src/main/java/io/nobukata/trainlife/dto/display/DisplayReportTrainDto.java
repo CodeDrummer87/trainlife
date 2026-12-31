@@ -1,6 +1,7 @@
 package io.nobukata.trainlife.dto.display;
 
 public record DisplayReportTrainDto(
+        Long reportId,
         String attending,
         String attendPoint,
         String handOverTime,

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'use strict';
 
         const PAGE_SIZE = 13;
-        const API_URL = URI + '/reports';
+        const API_URL = URI + '/trains';
 
         const tbody = document.getElementById('tripsTableBody');
         const prevBtn = document.getElementById('prevPage');
