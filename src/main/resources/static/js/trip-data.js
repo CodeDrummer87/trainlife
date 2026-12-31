@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         window.location.href = '/trips?';
     } else {
         try {
-            const result = await fetch(URI + `/reports/selected?${params}`,
+            const result = await fetch(URI + `/trains/selected?${params}`,
                 { credentials: 'include' });
 
             if (result.ok) {
