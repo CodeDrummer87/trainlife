@@ -6,10 +6,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const popUp = document.getElementById('pop-up-confirm-delete');
 
 
-    document.getElementById('backToTripList').onclick = () => {
-        window.location.href = '/trips';
-    }
-
     deleteTripBtn.onclick = () => {
         displayPopUpConfirm(true);
     }
@@ -22,6 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const params = new URLSearchParams(window.location.search);
+    const returnPage = params.get('page') || '0';
     const reportId = params.get('reportId');
     const trainId = params.get('trainId');
 
@@ -37,8 +34,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             if (result.ok) {
-                window.location.href = '/trips';
-                displayMessage(currentMessage, "Поездка удалена", true);
+                window.location.href = `/trips?page=${encodeURIComponent(returnPage)}`;
+                sessionStorage.setItem('trips.message', 'Поездка удалена');
                 return;
             }
 
@@ -49,6 +46,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             displayPopUpConfirm(false);
             displayMessage(currentMessage, ".:: Ошибка доступа", false);
         }
+    }
+
+    document.getElementById('backToTripList').onclick = () => {
+        window.location.href = `/trips?page=${encodeURIComponent(returnPage)}`;
     }
 
     if (!reportId || !trainId) {

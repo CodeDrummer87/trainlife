@@ -1,5 +1,16 @@
 document.addEventListener('DOMContentLoaded', async () => {
 
+    const initialPage = Math.max(
+        0,
+        parseInt(new URLSearchParams(window.location.search).get('page') || '0', 10) || 0
+    );
+
+    if (sessionStorage.getItem('trips.message')) {
+        const text = sessionStorage.getItem('trips.message');
+        sessionStorage.removeItem('trips.message');
+        displayMessage(currentMessage, text, true);
+    }
+
     (() => {
         'use strict';
 
@@ -121,11 +132,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const data = await response.json();
 
                 const content = Array.isArray(data?.content) ? data.content : [];
-                const total = Number.isInteger(data?.totalPages) ? data.totalPages : 0;
                 const number = Number.isInteger(data?.number) ? data.number : page;
+                const total = Number.isInteger(data?.totalPages) ? data.totalPages : 0;
+
+                if (total > 0 && number >= total) {
+                    loadPage(total - 1);
+                    return;
+                }
 
                 renderRows(content, number);
                 renderPagination(number, total);
+
+                const url = new URL(window.location.href);
+                url.searchParams.set('page', String(number));
+                window.history.replaceState({}, '', url);
             } catch (err) {
                 if (myRequest !== requestId) return;
                 console.error('Ошибка загрузки поездок:', err);
@@ -143,16 +163,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
 
         if (!tbody) return;
-        loadPage(0);
+        loadPage(initialPage);
 
         tbody.addEventListener('dblclick', (e) => {
             const row = e.target.closest('tr.trip-row');
             if (!row) return;
 
-            const reportId = row.dataset.reportId;
-            const trainId = row.dataset.trainId;
-
-            const params = new URLSearchParams({ reportId, trainId });
+            const params = new URLSearchParams({
+                reportId: row.dataset.reportId,
+                trainId: row.dataset.trainId,
+                page: String(currentPage)
+            });
             window.location.href = `/trip-data?${params}`;
         });
     })();
