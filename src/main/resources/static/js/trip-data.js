@@ -25,6 +25,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     const reportId = params.get('reportId');
     const trainId = params.get('trainId');
 
+    confirmYes.onclick = async () => {
+        if (!/^\d+$/.test(reportId) || !/^\d+$/.test(trainId)) {
+            window.location.href = '/trips';
+            return;
+        }
+        try {
+            const result = await fetch(URI + `/reports/${reportId}/trains/${trainId}`,{
+                method: 'DELETE',
+                credentials: 'include'
+            });
+
+            if (result.ok) {
+                window.location.href = '/trips';
+                displayMessage(currentMessage, "Поездка удалена", true);
+                return;
+            }
+
+            const err = await result.json().catch(() => {});
+            displayMessage(currentMessage, err.error || 'Не удалось удалить поездку', false);
+            displayPopUpConfirm(false);
+        } catch (err) {
+            displayPopUpConfirm(false);
+            displayMessage(currentMessage, ".:: Ошибка доступа", false);
+        }
+    }
+
     if (!reportId || !trainId) {
         window.location.href = '/trips?';
     } else {
@@ -55,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const departure = document.getElementById('departure');
         {
-            const p = createParagraph(data.departure);
+            const p = createParagraph(data.departure.replace(' ', '\n'));
             p.classList.add('pre-text');
             departure.appendChild(p);
         }
@@ -102,7 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const arrival = document.getElementById('arrival');
         {
-            const p = createParagraph(data.arrival);
+            const p = createParagraph(data.arrival.replace(' ', '\n'));
             p.classList.add('pre-text');
             arrival.appendChild(p);
         }

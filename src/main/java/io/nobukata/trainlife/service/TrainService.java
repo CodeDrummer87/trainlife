@@ -8,6 +8,8 @@ import io.nobukata.trainlife.entity.*;
 import io.nobukata.trainlife.exception.locomotive.*;
 import io.nobukata.trainlife.exception.report.ReportTrainNotFoundException;
 import io.nobukata.trainlife.exception.station.StationNotFoundException;
+import io.nobukata.trainlife.exception.train.ReportToTrainRelationException;
+import io.nobukata.trainlife.exception.train.TrainNotFoundException;
 import io.nobukata.trainlife.exception.user.UserNotFoundException;
 import io.nobukata.trainlife.repository.*;
 import io.nobukata.trainlife.security.entity.Account;
@@ -16,12 +18,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 @Service
@@ -94,6 +98,16 @@ public class TrainService {
     public DisplayReportTrainDto getTrainFullData(long userId, long reportId, long trainId) {
         return trainRepository.getTrainFullData(userId, reportId, trainId)
                 .orElseThrow(() -> new ReportTrainNotFoundException(".:: Невозможно загрузить данные поездки."));
+    }
+
+
+    @Transactional
+    public void deleteReportsWithTrains(Account account, long reportId, long trainId) {
+        long userId = account.getUser().getId();
+        if (!trainRepository.existsByTrainAndReportAndUser(trainId, reportId, userId)) {
+            throw new ReportTrainNotFoundException(".:: Поездка не найдена или недоступна.");
+        }
+        reportRepository.deleteById(reportId);
     }
 
 

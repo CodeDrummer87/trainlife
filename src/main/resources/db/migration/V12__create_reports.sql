@@ -5,5 +5,5 @@ CREATE TABLE IF NOT EXISTS reports (
     point VARCHAR(50) NOT NULL,
     handover_time VARCHAR(5) NOT NULL,
 
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
