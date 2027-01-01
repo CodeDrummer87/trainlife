@@ -26,4 +26,13 @@ public class ReportController {
             @AuthenticationPrincipal Account account) {
         return ResponseEntity.ok(trainService.addTrain(userId, dto, account));
     }
+
+    @DeleteMapping("/{reportId}/trains/{trainId}")
+    public ResponseEntity<Void> delete(
+            @PathVariable Long reportId,
+            @PathVariable Long trainId,
+            @AuthenticationPrincipal Account account) {
+        trainService.deleteReportsWithTrains(account, reportId, trainId);
+        return ResponseEntity.noContent().build();
+    }
 }

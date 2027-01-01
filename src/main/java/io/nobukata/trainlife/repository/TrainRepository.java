@@ -59,4 +59,16 @@ public interface TrainRepository extends JpaRepository<Train, Long> {
     Optional<DisplayReportTrainDto> getTrainFullData(@Param("userId") Long userId,
                                                      @Param("reportId") Long reportId,
                                                      @Param("trainId") Long trainId);
+
+    @Query("""
+        SELECT COUNT(t) > 0
+        FROM Train t
+        JOIN t.report r
+        WHERE t.id = :trainId
+          AND r.id = :reportId
+          AND r.user.id = :userId
+        """)
+    boolean existsByTrainAndReportAndUser(@Param("trainId") Long trainId,
+                                          @Param("reportId") Long reportId,
+                                          @Param("userId") Long userId);
 }

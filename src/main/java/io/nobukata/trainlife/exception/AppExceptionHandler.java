@@ -7,6 +7,8 @@ import io.nobukata.trainlife.exception.locomotive.LocomotiveSeriesNotFoundExcept
 import io.nobukata.trainlife.exception.locomotive.LocomotiveTypeNotFoundException;
 import io.nobukata.trainlife.exception.report.ReportTrainNotFoundException;
 import io.nobukata.trainlife.exception.station.StationNotFoundException;
+import io.nobukata.trainlife.exception.train.ReportToTrainRelationException;
+import io.nobukata.trainlife.exception.train.TrainNotFoundException;
 import io.nobukata.trainlife.exception.user.LongPersonnelNumberExistsException;
 import io.nobukata.trainlife.exception.user.NicknameAlreadyExistsException;
 import io.nobukata.trainlife.exception.user.PersonnelNumberExistsException;
@@ -112,6 +114,24 @@ public class AppExceptionHandler {
     public ResponseEntity<?> handleReportTrainNotFound(ReportTrainNotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(ReportToTrainRelationException.class)
+    public ResponseEntity<?> handleReportToTrainRelation(ReportToTrainRelationException ex) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+//endregion
+
+//region .:: Train Exception :::
+
+    @ExceptionHandler(TrainNotFoundException.class)
+    public ResponseEntity<?> handleTrainNotFound(TrainNotFoundException ex) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
                 .body(Map.of("error", ex.getMessage()));
     }
 
