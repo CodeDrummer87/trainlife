@@ -30,7 +30,7 @@ public interface TrainRepository extends JpaRepository<Train, Long> {
             JOIN t.report r
             WHERE r.user.id = :userId
             """)
-    Page<DisplayTrainDto> findReportTrainsByUserId(@Param("userId") Long userId, Pageable pageable);
+    Page<DisplayTrainDto> findUserTrains(@Param("userId") Long userId, Pageable pageable);
 
     @Query("""
             SELECT new io.nobukata.trainlife.dto.display.DisplayReportTrainDto(

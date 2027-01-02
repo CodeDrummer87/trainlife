@@ -25,8 +25,13 @@ th, td {
 }
 
 th {
+    cursor: pointer;
     color: goldenrod;
     border-bottom: 2px solid #08a2a8;
+}
+
+.th-selected {
+    color: #48d635;
 }
 
 td {

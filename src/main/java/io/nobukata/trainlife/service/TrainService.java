@@ -16,6 +16,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.JpaSort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,11 +72,13 @@ public class TrainService {
     }
 
     @Transactional(readOnly = true)
-    public Page<DisplayTrainDto> getReportsTrains(long id, int page, int size, String sortBy) {
-        String sortField = ALLOWED_SORTS.contains(sortBy) ? sortBy : "id";
+    public Page<DisplayTrainDto> getUserTrains(long userId, int page, int size, String sortBy, boolean sortDirection) {
+        String sortExpr = SORT_FIELDS.getOrDefault(sortBy, "t.id");
         int safeSize = Math.min(Math.max(size, 1), 20);
-        Pageable pageable = PageRequest.of(page, safeSize, Sort.by(sortField).descending());
-        return trainRepository.findReportTrainsByUserId(id, pageable);
+        var sortDirect = sortDirection ? Sort.Direction.DESC : Sort.Direction.ASC;
+        Sort sort = JpaSort.unsafe(sortDirect, sortExpr);  //.:: unsafe - проверок не будет, доверие сущности
+        Pageable pageable = PageRequest.of(page, safeSize, sort);
+        return trainRepository.findUserTrains(userId, pageable);
     }
 
     @Transactional(readOnly = true)
@@ -83,7 +86,6 @@ public class TrainService {
         return trainRepository.getTrainFullData(userId, reportId, trainId)
                 .orElseThrow(() -> new ReportTrainNotFoundException(".:: Невозможно загрузить данные поездки."));
     }
-
 
     @Transactional
     public void deleteReportsWithTrains(Account account, long reportId, long trainId) {
@@ -94,9 +96,16 @@ public class TrainService {
         reportRepository.deleteById(reportId);
     }
 
+    
 
-    private static final Set<String> ALLOWED_SORTS = Set.of(
-            "id", "attending", "handoverTime", "number", "route", "trainType"
+    private static final Map<String, String> SORT_FIELDS = Map.of(
+            "id", "t.id",
+            "attending", "r.attending",
+            "handoverTime", "r.handoverTime",
+            "number", "t.number",
+            "route", "t.route",
+            "trainType", "t.trainType",
+            "locomotive", "t.locomotive.number"
     );
 
     private Train buildTrain(Report report, TrainDraft d) {

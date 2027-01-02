@@ -24,9 +24,10 @@ public class TrainController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "13") int size,
             @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "false") Boolean sortDirection,
             @AuthenticationPrincipal Account account) {
         long userId = account.getUser().getId();
-        return ResponseEntity.ok(trainService.getReportsTrains(userId, page, size, sortBy));
+        return ResponseEntity.ok(trainService.getUserTrains(userId, page, size, sortBy, sortDirection));
     }
 
     @GetMapping("/selected")

@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         let currentPage = 0;
         let totalPages = 0;
         let requestId = 0;
+        let sortBy = 'id';
+        let sortDirection = false;
 
         const escapeHtml = (value) => {
             if (value === null || value === undefined) return '';
@@ -104,7 +106,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const params = new URLSearchParams({
                 page: String(page),
                 size: String(PAGE_SIZE),
-                sortBy: 'id'
+                sortBy: sortBy,
+                sortDirection: sortDirection
             });
 
             try {
@@ -147,6 +150,26 @@ document.addEventListener('DOMContentLoaded', async () => {
                 renderPagination(currentPage, totalPages);
             }
         };
+
+        document.querySelectorAll('th').forEach((th) => {
+            th.onclick = async () => {
+                const lastSortingValue = sortBy;
+                switch (th.textContent.trim()) {
+                    case 'Поезд №': sortBy = 'number'; break;
+                    case 'Маршрут': sortBy = 'route'; break;
+                    case 'Тип': sortBy = 'trainType'; break;
+                    case 'Локомотив': sortBy = 'locomotive'; break;
+                    case 'Явка': sortBy = 'attending'; break;
+                    case 'Сдача': sortBy = 'handoverTime'; break;
+                    default: sortBy = 'id';
+                }
+                sortDirection = lastSortingValue === sortBy ? !sortDirection : sortDirection;
+                document.querySelectorAll('.th-selected')
+                    .forEach(el => el.classList.remove('th-selected'));
+                th.classList.add('th-selected');
+                await loadPage(0);
+            }
+        });
 
         prevBtn.addEventListener('click', () => {
             if (currentPage > 0) loadPage(currentPage - 1);
