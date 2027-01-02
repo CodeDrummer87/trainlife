@@ -19,12 +19,11 @@ public class ReportController {
 
     private final TrainService trainService;
 
-    @PostMapping("/{userId}")
+    @PostMapping
     public ResponseEntity<Map<String, Object>> create(
-            @PathVariable Long userId,
             @RequestBody CreateReportDto dto,
             @AuthenticationPrincipal Account account) {
-        return ResponseEntity.ok(trainService.addTrain(userId, dto, account));
+        return ResponseEntity.ok(trainService.addTrain(dto, account));
     }
 
     @DeleteMapping("/{reportId}/trains/{trainId}")

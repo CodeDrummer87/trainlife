@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (result.ok) {
                 window.location.href = `/trips?page=${encodeURIComponent(returnPage)}`;
-                sessionStorage.setItem('trips.message', 'Поездка удалена');
                 return;
             }
 

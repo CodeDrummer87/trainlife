@@ -7,6 +7,7 @@ import io.nobukata.trainlife.exception.locomotive.LocomotiveSeriesNotFoundExcept
 import io.nobukata.trainlife.exception.locomotive.LocomotiveTypeNotFoundException;
 import io.nobukata.trainlife.exception.report.ReportTrainNotFoundException;
 import io.nobukata.trainlife.exception.station.StationNotFoundException;
+import io.nobukata.trainlife.exception.train.EmptyTripListException;
 import io.nobukata.trainlife.exception.train.ReportToTrainRelationException;
 import io.nobukata.trainlife.exception.train.TrainNotFoundException;
 import io.nobukata.trainlife.exception.user.LongPersonnelNumberExistsException;
@@ -132,6 +133,13 @@ public class AppExceptionHandler {
     public ResponseEntity<?> handleTrainNotFound(TrainNotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(EmptyTripListException.class)
+    public ResponseEntity<?> handleEmptyTripList(EmptyTripListException ex) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage()));
     }
 

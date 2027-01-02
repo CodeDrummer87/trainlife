@@ -1186,7 +1186,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     async function saveNewTrip(id, trip) {
         try {
-            const response = await fetch(URI + `/reports/${id}`, {
+            const response = await fetch(URI + `/reports`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 credentials: 'include',

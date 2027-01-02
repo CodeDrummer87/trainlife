@@ -5,12 +5,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         parseInt(new URLSearchParams(window.location.search).get('page') || '0', 10) || 0
     );
 
-    if (sessionStorage.getItem('trips.message')) {
-        const text = sessionStorage.getItem('trips.message');
-        sessionStorage.removeItem('trips.message');
-        displayMessage(currentMessage, text, true);
-    }
-
     (() => {
         'use strict';
 
