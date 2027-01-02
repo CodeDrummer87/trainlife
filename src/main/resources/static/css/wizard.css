@@ -39,11 +39,12 @@
 .form-card {
     position: absolute;
     inset: 0;
-    background: var(--card-bg);
+    background-color: rgba(6, 45, 62, 0.6);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
     border-radius: 16px;
     box-shadow: var(--shadow);
     padding: 28px 26px 26px;
-    border: 1px solid rgba(223, 228, 236, 0.6);
 
     opacity: 0;
     transform: translateX(-60px);

@@ -98,7 +98,6 @@ footer {
     display: grid;
     width: 90vw;
     height: 87vh;
-    /*background-color: rgba(5, 18, 21, 0.7);*/
     border-radius: 10px;
     box-shadow: 0 0 5px 5px rgba(10, 86, 119, 0.7);
     align-content: start;
